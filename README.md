@@ -30,6 +30,7 @@ dan **otomatis naik ke Satgas** kalau nggak ada yang menanggapi tepat waktu.
 [Cara Kerja](#-cara-kerja) ·
 [Rahasiamu Aman](#-rahasiamu-aman) ·
 [Di Balik Layar](#-di-balik-layar) ·
+[Tech Stack](#-tech-stack) ·
 [Menjalankan](#-menjalankan-secara-lokal) ·
 [Roadmap](#-roadmap)
 
@@ -97,6 +98,7 @@ Karya untuk **Babak Penyisihan Web Application Competition Techcomfest 2027**.
 - [Cara Kerja](#-cara-kerja)
 - [Rahasiamu Aman](#-rahasiamu-aman)
 - [Di Balik Layar](#-di-balik-layar)
+- [Tech Stack](#-tech-stack)
 - [Sistem Desain](#-sistem-desain)
 - [Struktur Proyek](#-struktur-proyek)
 - [Menjalankan Secara Lokal](#-menjalankan-secara-lokal)
@@ -497,19 +499,7 @@ flowchart LR
 
 **Kenapa pg_cron?** Cron di hosting gratis biasanya nggak bisa jalan setiap menit, padahal eskalasi harus tepat waktu. Jadi pengecekan tenggat dijalankan **langsung di database** setiap menit, dan server **mengecek ulang** setiap kali halaman kasus dibuka sebagai cadangan. Prosesnya aman diulang, jadi satu kasus nggak akan dieskalasi dua kali.
 
-| Lapisan | Pilihan | Status |
-| --- | --- | :---: |
-| Framework | **Next.js 16** (App Router, Turbopack) + **TypeScript 5** | ✅ dipakai |
-| UI | **React 19**, **Tailwind CSS 4**, CSS kustom, ikon **lucide-react** | ✅ dipakai |
-| Huruf | **Plus Jakarta Sans** lewat `next/font` | ✅ dipakai |
-| Animasi scroll | Mesin **scroll-craft** (vanilla JS) + timeline CSS | ✅ dipakai |
-| Ilustrasi dan maskot | SVG buatan sendiri + filter `feTurbulence` / `feDisplacementMap` | ✅ dipakai |
-| Login dan peran | **Better Auth** | 🗓️ direncanakan |
-| Database | **Supabase** (PostgreSQL) | 🗓️ direncanakan |
-| Chat | Polling berkala (P0) → Supabase Realtime (P2) | 🗓️ direncanakan |
-| Lampiran | Bucket privat + tautan sementara | 🗓️ direncanakan |
-| Tenggat dan eskalasi | **pg_cron** Supabase + pengecekan saat halaman dibuka | 🗓️ direncanakan |
-| Hosting | Vercel + database terkelola | 🗓️ direncanakan |
+Daftar lengkap teknologinya ada di bagian [Tech Stack](#-tech-stack) di bawah.
 
 <details>
 <summary><b>Lihat model data</b></summary>
@@ -548,6 +538,62 @@ erDiagram
 Skema lengkap (Prisma) ada di [PRD bagian 8](<PRD — Aplikasi Perlindungan Korban Perundungan Sekolah (Techcomfest 2027).md>).
 
 </details>
+
+---
+
+## 🧰 Tech Stack
+
+<img src="docs/assets/stack.svg" alt="Papan tech stack Teman Bibo: tombol-tombol berwarna berisi logo Next.js, React, TypeScript, Tailwind CSS, scroll-craft, SVG, Lucide, Plus Jakarta Sans, Supabase, PostgreSQL, Prisma, Better Auth, Zod, Supabase Storage, Node.js, pg_cron, Vercel, Supabase Realtime, Playwright, ESLint, Lighthouse, GitHub, Git, dan npm" width="100%" />
+
+Semua alat yang kami pakai untuk bikin bercerita jadi **aman, cepat, dan menyenangkan**. Tombol-tombolnya meniru tombol tactile di website kami. 🧡
+
+**Status:** ✅ sudah dipakai · 🗓️ dibangun sebelum 18 Desember · ⏳ pengembangan lanjutan
+
+### Tampilan & interaksi
+
+| | Teknologi | Dipakai untuk | Kenapa ini? | Status |
+| :---: | --- | --- | --- | :---: |
+| <img src="docs/assets/logos/nextdotjs.svg" width="32" alt="" /> | **Next.js 16** | Fondasi aplikasi: App Router, Server Actions, Turbopack | Satu repo untuk tampilan dan server, sesuai syarat monorepo | ✅ |
+| <img src="docs/assets/logos/react.svg" width="32" alt="" /> | **React 19** | Semua komponen antarmuka | Ekosistem besar dan Server Components bikin halaman ringan | ✅ |
+| <img src="docs/assets/logos/typescript.svg" width="32" alt="" /> | **TypeScript 5** | Seluruh kode | Salah ketik ketahuan sebelum sampai ke pengguna | ✅ |
+| <img src="docs/assets/logos/tailwindcss.svg" width="32" alt="" /> | **Tailwind CSS 4** | Gaya, token warna, layout responsif | Cepat dan konsisten, dipadukan dengan CSS kustom untuk animasi | ✅ |
+| <img src="docs/assets/logos/scrollcraft.svg" width="32" alt="" /> | **scroll-craft** | Mesin animasi scroll di landing page | Ringan (vanilla JS) dan cuma mengatur progres; tampilannya kami tulis sendiri | ✅ |
+| <img src="docs/assets/logos/svg.svg" width="32" alt="" /> | **SVG + CSS** | Maskot Bibo, ilustrasi, animasi idle | Tajam di semua layar, tanpa gambar raster, tanpa library animasi | ✅ |
+| <img src="docs/assets/logos/lucide.svg" width="32" alt="" /> | **Lucide** | Ikon antarmuka | Ikon garis yang bersih, lisensi ISC | ✅ |
+| <img src="docs/assets/logos/googlefonts.svg" width="32" alt="" /> | **Plus Jakarta Sans** | Satu-satunya keluarga huruf | Ramah dan mudah dibaca, dioptimalkan lewat `next/font` | ✅ |
+
+### Data & keamanan
+
+| | Teknologi | Dipakai untuk | Kenapa ini? | Status |
+| :---: | --- | --- | --- | :---: |
+| <img src="docs/assets/logos/supabase.svg" width="32" alt="" /> | **Supabase** | Database terkelola | PostgreSQL gratis dengan pg_cron, storage, dan realtime dalam satu tempat | 🗓️ |
+| <img src="docs/assets/logos/postgresql.svg" width="32" alt="" /> | **PostgreSQL** | Laporan, pesan, log audit, eskalasi | Data relasional dan transaksi yang aman | 🗓️ |
+| <img src="docs/assets/logos/prisma.svg" width="32" alt="" /> | **Prisma** | Skema, migrasi, dan akses data bertipe | Skema dari PRD langsung jadi tipe TypeScript | 🗓️ |
+| <img src="docs/assets/logos/betterauth.svg" width="32" alt="" /> | **Better Auth** | Login dan 4 peran (siswa, BK, Satgas, admin) | Peran disimpan di database dan dicek di server | 🗓️ |
+| <img src="docs/assets/logos/zod.svg" width="32" alt="" /> | **Zod** | Validasi semua input formulir dan API | Input yang aneh ditolak sebelum menyentuh database | 🗓️ |
+| <img src="docs/assets/logos/storage.svg" width="32" alt="" /> | **Supabase Storage** | Lampiran bukti (gambar/PDF) | Bucket privat + tautan sementara, tanpa tautan publik | 🗓️ |
+
+### Server & otomasi
+
+| | Teknologi | Dipakai untuk | Kenapa ini? | Status |
+| :---: | --- | --- | --- | :---: |
+| <img src="docs/assets/logos/nodedotjs.svg" width="32" alt="" /> | **Node.js 20+** | Runtime server | Standar untuk Next.js | ✅ |
+| <img src="docs/assets/logos/pgcron.svg" width="32" alt="" /> | **pg_cron** | Cek tenggat dan eskalasi tiap menit | Jalan di database, nggak bergantung pada batas cron hosting gratis | 🗓️ |
+| <img src="docs/assets/logos/vercel.svg" width="32" alt="" /> | **Vercel** | Hosting publik | Deploy otomatis dari GitHub, cocok untuk Next.js | 🗓️ |
+| <img src="docs/assets/logos/realtime.svg" width="32" alt="" /> | **Supabase Realtime** | Chat real-time (P2) | Pengganti polling kalau waktunya cukup | ⏳ P2 |
+
+### Kualitas & rilis
+
+| | Teknologi | Dipakai untuk | Kenapa ini? | Status |
+| :---: | --- | --- | --- | :---: |
+| <img src="docs/assets/logos/playwright.svg" width="32" alt="" /> | **Playwright** | Uji end-to-end dan cek visual tiap babak scroll | Alur lapor → BK → eskalasi diuji otomatis sebelum rilis | ✅ |
+| <img src="docs/assets/logos/eslint.svg" width="32" alt="" /> | **ESLint** | Pemeriksaan kode | Kode tetap rapi dan konsisten | ✅ |
+| <img src="docs/assets/logos/lighthouse.svg" width="32" alt="" /> | **Lighthouse** | Ukur kinerja dan aksesibilitas | Target skor mobile ≥ 90 | 🗓️ |
+| <img src="docs/assets/logos/github.svg" width="32" alt="" /> | **GitHub** | Repositori monorepo | Tautan wajib pengumpulan karya | ✅ |
+| <img src="docs/assets/logos/git.svg" width="32" alt="" /> | **Git** | Riwayat perubahan | Setiap perubahan bisa ditelusuri | ✅ |
+| <img src="docs/assets/logos/npm.svg" width="32" alt="" /> | **npm** | Paket dan skrip | Bawaan Node.js | ✅ |
+
+<sub>Logo merek berasal dari [Simple Icons](https://simpleicons.org) (CC0) dan tetap milik pemiliknya masing-masing. Ikon scroll-craft, pg_cron, dan Playwright digambar ulang secara sederhana oleh tim.</sub>
 
 ---
 
@@ -636,7 +682,8 @@ teman-bibo/
 ├── public/scrollcraft/      # mesin scroll-craft (vanilla JS)
 ├── scrollcraft/builds/      # brief desain dan riwayat revisi landing
 ├── docs/
-│   ├── assets/              # banner, maskot, peta perjalanan, peran, privasi (SVG)
+│   ├── assets/              # banner, maskot, peta perjalanan, peran, privasi, tech stack (SVG)
+│   │   └── logos/           # logo teknologi untuk tabel tech stack
 │   └── screenshots/         # cuplikan untuk README
 └── PRD — Aplikasi Perlindungan Korban Perundungan Sekolah (Techcomfest 2027).md
 ```
