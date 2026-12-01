@@ -42,3 +42,6 @@ next-env.d.ts
 
 # scroll-craft verification screenshots
 /lab
+
+# rulebook panitia (tidak dipublikasikan)
+/Rulebook*.pdf

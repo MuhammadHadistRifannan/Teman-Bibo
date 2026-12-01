@@ -21,6 +21,7 @@ Laporan sampai ke guru BK yang kamu percaya, dan otomatis naik ke Satgas kalau t
 <br />
 
 [Tentang](#-tentang-teman-bibo) ·
+[Coba Sebagai Juri](#-coba-sebagai-juri) ·
 [Kenalan dengan Bibo](#-kenalan-dengan-bibo) ·
 [Cuplikan](#-cuplikan-landing-page) ·
 [Fitur](#-fitur-utama) ·
@@ -34,6 +35,16 @@ Laporan sampai ke guru BK yang kamu percaya, dan otomatis naik ke Satgas kalau t
 
 ---
 
+## 📦 Tautan Pengumpulan Karya
+
+Karya untuk **Babak Penyisihan Web Application Competition Techcomfest 2027**.
+
+| Berkas | Tautan | Status |
+| --- | --- | :---: |
+| 🌐 Aplikasi yang sudah di-hosting | _akan diisi setelah deploy_ | 🗓️ |
+| 🎬 Video demo (Google Drive, akses viewer) | _akan diisi setelah video selesai_ | 🗓️ |
+| 💻 Repositori GitHub (monorepo) | [github.com/MuhammadHadistRifannan/Teman-Bibo](https://github.com/MuhammadHadistRifannan/Teman-Bibo) | ✅ |
+
 > [!IMPORTANT]
 > **Dalam bahaya sekarang?** Jangan tunggu laporan. Hubungi langsung **SAPA 129** (KemenPPPA), WhatsApp **08111-129-129**, atau **Darurat 112**.
 
@@ -41,10 +52,14 @@ Laporan sampai ke guru BK yang kamu percaya, dan otomatis naik ke Satgas kalau t
 
 ## Daftar Isi
 
+- [Tautan Pengumpulan Karya](#-tautan-pengumpulan-karya)
 - [Tentang Teman Bibo](#-tentang-teman-bibo)
+  - [Tema dan sub-tema](#tema-dan-sub-tema)
   - [Masalah](#masalah)
   - [Celah yang kami isi](#celah-yang-kami-isi)
+  - [Dampak yang ditawarkan](#dampak-yang-ditawarkan)
   - [Prinsip desain](#prinsip-desain)
+- [Coba Sebagai Juri](#-coba-sebagai-juri)
 - [Kenalan dengan Bibo](#-kenalan-dengan-bibo)
 - [Cuplikan Landing Page](#-cuplikan-landing-page)
 - [Fitur Utama](#-fitur-utama)
@@ -63,8 +78,10 @@ Laporan sampai ke guru BK yang kamu percaya, dan otomatis naik ke Satgas kalau t
 - [Struktur Proyek](#-struktur-proyek)
 - [Menjalankan Secara Lokal](#-menjalankan-secara-lokal)
 - [Roadmap](#-roadmap)
-- [Skenario Demo](#-skenario-demo)
-- [Kesesuaian dengan Rubrik Techcomfest](#-kesesuaian-dengan-rubrik-techcomfest)
+- [Skenario Video Demo](#-skenario-video-demo)
+- [Kesesuaian dengan Kriteria Penilaian](#-kesesuaian-dengan-kriteria-penilaian)
+- [Kepatuhan Ketentuan Lomba](#-kepatuhan-ketentuan-lomba)
+- [Penggunaan AI dan Tanggung Jawab](#-penggunaan-ai-dan-tanggung-jawab)
 - [Referensi](#-referensi)
 - [Kredit](#-kredit)
 
@@ -74,7 +91,24 @@ Laporan sampai ke guru BK yang kamu percaya, dan otomatis naik ke Satgas kalau t
 
 **Teman Bibo** memastikan laporan perundungan di sekolah **sampai** ke guru BK yang dipercaya korban, dan **otomatis naik ke Satgas** bila tidak ditangani tepat waktu.
 
-Proyek ini dibuat untuk **Techcomfest 2027**, kategori Web Application, **Sub-Tema 1: Smart Governance & Public Service** (SDG 16), dengan fokus pada transparansi, akuntabilitas, dan efisiensi layanan publik di bidang pendidikan.
+Dibuat untuk **Web Application Competition Techcomfest 2027**, diselenggarakan UKM Polytechnic Computer Club, Politeknik Negeri Semarang.
+
+### Tema dan sub-tema
+
+| | |
+| --- | --- |
+| **Tema utama** | *Champions of the Deep: Pioneer of Ultimate Tech Core* |
+| **Tema lomba** | *Dive into the Ultimate Tech Core of Digital Innovation* |
+| **Sub-tema yang dipilih** | **Sub-Tema 1: Smart Governance & Public Service**, *Web Innovation for Efficient and Transparent Public Services* |
+| **SDG terkait** | **SDG 16: Peace, Justice, and Strong Institutions** |
+
+**Kenapa Sub-Tema 1?** Layanan perlindungan siswa di sekolah adalah **layanan publik pendidikan**. Permendikbudristek 46/2023 sudah mewajibkan TPPK dan Satgas PPKSP. Masalahnya ada di **tata kelola**: tidak ada yang bisa memastikan laporan benar-benar ditangani, oleh siapa, dan dalam berapa lama. Teman Bibo menjawab tiga fokus sub-tema ini secara langsung:
+
+| Fokus Sub-Tema 1 | Wujudnya di Teman Bibo |
+| --- | --- |
+| **Transparansi** | Pelapor melihat status laporannya berubah secara langsung. Publik melihat **dashboard statistik anonim** per sekolah: jumlah laporan, persen tertangani, waktu respons, dan kasus yang lewat tenggat. |
+| **Akuntabilitas** | Setiap pembukaan laporan tercatat di **log audit tambah-saja**. BK wajib menyetujui **kesepakatan kerahasiaan**, dan kasus hanya bisa ditutup dengan **alasan tertulis dan persetujuan korban**. |
+| **Efisiensi** | Laporan langsung masuk ke BK pilihan korban dengan **tenggat 24 jam**. Kasus yang terlambat **naik ke Satgas otomatis** tanpa birokrasi manual. |
 
 ### Masalah
 
@@ -117,6 +151,18 @@ Kanal lapor sudah banyak. Yang belum terjamin adalah **akuntabilitas tindak lanj
 | Apa yang terjadi bila dibiarkan? | **Eskalasi otomatis ke Satgas PPKSP**, tanpa perlu ada yang menekan tombol |
 | Siapa yang membuka laporanku? | **Log audit tambah-saja**: siapa, melakukan apa, kapan. Tidak bisa dihapus dari aplikasi |
 
+### Dampak yang ditawarkan
+
+| Untuk | Dampak |
+| --- | --- |
+| 🧒 **Siswa korban** | Bisa melapor **dalam kurang dari 3 menit**, boleh anonim, dan tahu laporannya diproses tanpa harus bertanya ke siapa pun |
+| 👩‍🏫 **Guru BK** | Antrean kasus yang jelas dengan hitung mundur tenggat dan kasus mendesak di urutan teratas |
+| 🛡️ **Satgas PPKSP** | Menerima kasus yang terabaikan **secara otomatis**, lengkap dengan ringkasan dan riwayat tindakan BK |
+| 🏫 **Sekolah dan dinas** | Angka penanganan yang terukur sebagai dasar evaluasi TPPK |
+| 🌏 **Publik dan orang tua** | Bisa menilai keseriusan sekolah menangani perundungan, **tanpa membuka identitas anak** |
+
+**Target terukur:** konfirmasi BK ≤ 24 jam, 100% kasus lewat tenggat tereskalasi otomatis, dan 100% akses laporan tercatat di log.
+
 ### Prinsip desain
 
 1. 🙈 **Korban memilih siapa yang tahu identitasnya**: anonim (hanya kode laporan) atau dengan nama.
@@ -124,6 +170,29 @@ Kanal lapor sudah banyak. Yang belum terjamin adalah **akuntabilitas tindak lanj
 3. ⏱️ **Eskalasi bergantung pada tenggat sistem**, bukan pada kemauan baik satu orang.
 4. 🏠 **Data anak seminimal mungkin**: tidak ada alamat rumah korban atau terlapor.
 5. 💬 **Bahasa yang menenangkan dan tidak menghakimi**, karena pembacanya anak yang sedang terluka.
+
+---
+
+## 🎯 Coba Sebagai Juri
+
+> [!NOTE]
+> Fitur ini sedang dibangun (lihat [Roadmap](#-roadmap)). Bagian ini akan diperbarui dengan tautan hosting setelah deploy.
+
+Alur Teman Bibo melibatkan empat peran dan tenggat 24 jam, jadi aplikasi menyediakan **Mode Demo** supaya seluruh alur bisa diuji dalam beberapa menit:
+
+1. Buka halaman **Masuk**, lalu pilih **Masuk sebagai Siswa / Guru BK / Satgas / Admin**. Semua akun berisi **data dummy**, tanpa perlu mendaftar.
+2. Sebagai **Siswa**, buat laporan anonim dan catat **kode laporan** yang muncul.
+3. Buka **Pantau laporan**, masukkan kode itu, dan lihat statusnya *Diterima*.
+4. Tekan tombol **⏩ Majukan waktu 24 jam** di panel demo.
+5. Lihat statusnya berubah menjadi **Dieskalasi**. Masuk sebagai **Satgas** untuk melihat kasusnya di antrean, lalu sebagai **Admin** untuk melihat jejaknya di **log audit**.
+6. Buka **Statistik** untuk melihat angka penanganan yang ikut berubah.
+
+| Peran demo | Yang bisa dicoba |
+| --- | --- |
+| 🧒 Siswa | Lapor anonim / dengan nama, pilih BK, chat, check-in |
+| 👩‍🏫 Guru BK | Setujui kesepakatan kerahasiaan, konfirmasi, catat tindakan, tutup kasus |
+| 🛡️ Satgas | Antrean kasus eskalasi, ringkasan kasus, tindak lanjut resmi |
+| 🗂️ Admin | Verifikasi akun BK dan Satgas, log audit, pengaturan tenggat |
 
 ---
 
@@ -249,10 +318,11 @@ Prioritas mengikuti PRD. **P0** wajib ada di demo, **P1** dikerjakan bila waktu 
 | 🤝 | **Kesepakatan kerahasiaan** + log akses | P0 | BK wajib menyetujui sebelum membuka laporan dengan nama |
 | 🎫 | Tiket status + **tenggat respons** | P0 | Diterima → Dikonfirmasi → Ditangani → Selesai / Dieskalasi |
 | 💬 | **Chat konseling** di dalam laporan | P0 | Polling berkala dulu |
-| 🚨 | **Eskalasi otomatis** ke Satgas | P0 | Cron memeriksa tenggat |
+| 🚨 | **Eskalasi otomatis** ke Satgas | P0 | pg_cron Supabase tiap menit + pengecekan saat halaman dibuka |
+| 📊 | **Dashboard statistik anonim** per sekolah | **P0** | Bukti transparansi untuk Sub-Tema 1: jumlah laporan, persen tertangani, waktu respons |
+| 🧑‍⚖️ | **Mode Demo** + majukan waktu | **P0** | Juri bisa menguji keempat peran dan eskalasi tanpa menunggu 24 jam |
 | 🩷 | Check-in status + banner kasus mendesak | P1 | Berbasis aturan, **bukan diagnosis** |
 | 📎 | Unggah gambar dan dokumen privat | P1 | Penyimpanan privat, tautan bertanda tangan, EXIF dihapus |
-| 📊 | **Dashboard statistik anonim** per sekolah | P1 | Jumlah laporan, persen tertangani, waktu respons |
 | 🛡️ | Panel Satgas untuk kasus eskalasi | P1 | Ringkasan kasus, tanpa alamat |
 | 📱 | Notifikasi WhatsApp | P2 | Opsional, isi minimal |
 | ⚡ | Chat real-time (WebSocket) | P2 | Pengganti polling |
@@ -380,15 +450,17 @@ flowchart LR
 
     DB[(Supabase PostgreSQL)]
     ST[(Penyimpanan privat<br/>tautan bertanda tangan)]
-    CRON[⏱️ Cron hosting<br/>cek tenggat]
+    CRON[⏱️ pg_cron Supabase<br/>cek tenggat tiap menit]
 
     S & BK & SG & AD --> UI
     UI --> SRV
     SRV --> AUTH
     SRV --> DB
     SRV --> ST
-    CRON -->|endpoint terproteksi| SRV
+    CRON -->|eskalasi kasus lewat tenggat| DB
 ```
+
+**Kenapa pg_cron?** Cron bawaan hosting gratis biasanya tidak bisa berjalan setiap menit, padahal eskalasi harus tepat waktu. Pemeriksaan tenggat dijalankan **di database** setiap menit, dan server **memeriksa ulang** tenggat setiap kali halaman kasus dibuka sebagai cadangan. Proses ini aman dijalankan berulang: kasus yang sama tidak akan dieskalasi dua kali.
 
 | Lapisan | Pilihan | Status |
 | --- | --- | :---: |
@@ -401,7 +473,7 @@ flowchart LR
 | Database | **Supabase** (PostgreSQL) | 🗓️ direncanakan |
 | Chat | Polling berkala (P0) → Supabase Realtime (P2) | 🗓️ direncanakan |
 | Lampiran | Bucket privat + tautan bertanda tangan | 🗓️ direncanakan |
-| Tenggat dan eskalasi | Cron penyedia hosting → endpoint terproteksi | 🗓️ direncanakan |
+| Tenggat dan eskalasi | **pg_cron** Supabase + pengecekan saat halaman dibuka | 🗓️ direncanakan |
 | Hosting | Vercel + database terkelola | 🗓️ direncanakan |
 
 ### Model data
@@ -579,8 +651,8 @@ SUPABASE_SERVICE_ROLE_KEY="..."      # hanya di server
 BETTER_AUTH_SECRET="..."             # string acak panjang
 BETTER_AUTH_URL="http://localhost:3000"
 
-# Cron eskalasi
-CRON_SECRET="..."                    # melindungi endpoint pemeriksa tenggat
+# Mode demo untuk juri
+DEMO_MODE="true"                     # tampilkan tombol masuk per peran + majukan waktu
 ```
 
 > [!CAUTION]
@@ -590,28 +662,54 @@ CRON_SECRET="..."                    # melindungi endpoint pemeriksa tenggat
 
 ## 🗺️ Roadmap
 
-Batas pengumpulan Techcomfest 2027: **18 Desember 2026, 23.59 WIB**.
+### Timeline lomba
+
+| Tanggal | Agenda |
+| --- | --- |
+| 27 Okt – 17 Des 2026 | Pendaftaran (gelombang I dan II) |
+| **18 Des 2026, 23.59 WIB** | **Batas pengumpulan karya** (video demo, tautan web, repositori GitHub) |
+| 6 Jan 2027 | Pengumuman 10 finalis (Instagram @techcomfest) |
+| 27 Jan 2027 | Presentasi final di Politeknik Negeri Semarang |
+
+### Rencana pengerjaan
+
+Prinsip: **deploy sejak awal**, fitur P0 dulu, dan **submit sehari sebelum batas waktu**.
+
+| Tanggal | Target | Status |
+| --- | --- | :---: |
+| s.d. 2 Des | PRD, identitas visual, landing page sinematik, maskot interaktif, README | ✅ |
+| 2–3 Des | Deploy landing ke hosting, Supabase, skema database, Better Auth dengan 4 peran, seed data dummy | ⏳ |
+| 4–7 Des | `/lapor` (anonim / dengan nama, pilih BK, kode laporan), `/pantau` lewat kode, chat konseling | 🗓️ |
+| 8–10 Des | Dashboard BK: antrean dengan hitung mundur, kesepakatan kerahasiaan, konfirmasi, tindakan, penutupan kasus, log audit | 🗓️ |
+| 11–12 Des | Eskalasi otomatis (pg_cron), panel Satgas, verifikasi admin, **Mode Demo + majukan waktu** | 🗓️ |
+| 13 Des | `/statistik` dashboard publik anonim, check-in + banner kasus mendesak | 🗓️ |
+| 14–15 Des | Bug bash, uji end-to-end Playwright, Lighthouse mobile ≥ 90, uji di HP asli | 🗓️ |
+| 16–17 Des | Rekam dan edit video demo, finalisasi README, **submit** | 🗓️ |
+| 18 Des | Cadangan | 🗓️ |
+
+### Checklist kriteria penerimaan
 
 - [x] PRD dan prinsip desain
 - [x] Identitas visual: maskot Bibo, palet, tipografi, tombol tactile
 - [x] **Landing page** sinematik 7 act, responsif, ramah reduced-motion
 - [x] Maskot interaktif (mata mengikuti mouse, ekspresi, gestur)
-- [ ] Skema database (Supabase PostgreSQL) + seed data dummy
-- [ ] Login dan peran dengan Better Auth (siswa, BK, Satgas, admin)
-- [ ] `/lapor`: formulir laporan anonim / dengan nama + pilih BK
-- [ ] `/pantau`: pantau status dan balas pesan lewat kode laporan
-- [ ] Dashboard BK: antrean dengan hitung mundur tenggat, kesepakatan kerahasiaan, chat
-- [ ] Cron eskalasi otomatis + panel Satgas
-- [ ] Log audit tambah-saja + halaman admin (verifikasi akun)
-- [ ] Check-in + banner kasus mendesak
-- [ ] `/statistik`: dashboard publik anonim per sekolah
-- [ ] Deploy ke hosting publik + video demo
+- [ ] Aplikasi ter-hosting dan bisa diakses publik
+- [ ] Siswa membuat laporan anonim, menerima kode, dan memantau status tanpa login identitas
+- [ ] BK tidak bisa membuka laporan dengan nama sebelum menyetujui kesepakatan kerahasiaan
+- [ ] Setiap pembukaan laporan dan lampiran tercatat di log audit yang tidak bisa dihapus
+- [ ] BK tidak bisa menutup kasus tanpa alasan; status Selesai butuh konfirmasi korban
+- [ ] Kasus lewat tenggat otomatis menjadi *Dieskalasi* dan muncul di panel Satgas
+- [ ] Check-in mendesak memunculkan banner prioritas di halaman BK
+- [ ] Dashboard statistik menampilkan angka agregat tanpa identitas
+- [ ] Mode Demo: masuk per peran dan majukan waktu
+- [ ] Alur inti berjalan lancar di HP tanpa error fatal
+- [ ] Video demo (Google Drive, akses viewer) dan semua tautan dikirim lewat website Techcomfest
 
 ---
 
-## 🎬 Skenario Demo
+## 🎬 Skenario Video Demo
 
-Target video 3–4 menit:
+Video wajib **menjelaskan alur dan fitur utama aplikasi** secara jelas, runtut, dan informatif. Target durasi 3–4 menit, direkam langsung dari aplikasi yang sudah di-hosting:
 
 | # | Adegan | Durasi |
 | :---: | --- | :---: |
@@ -626,14 +724,21 @@ Target video 3–4 menit:
 
 ---
 
-## 🏆 Kesesuaian dengan Rubrik Techcomfest
+## 🏆 Kesesuaian dengan Kriteria Penilaian
 
-| Kriteria (bobot) | Bukti di Teman Bibo |
-| --- | --- |
-| **Kesesuaian tema dan solusi** (25%) | Masalah nyata (korban takut melapor, laporan tidak ditindaklanjuti) dengan dampak terukur lewat tenggat, eskalasi otomatis, dan dashboard akuntabilitas |
-| **Fungsionalitas dan kinerja web** (30%) | Alur inti tanpa bug fatal, cron eskalasi terbukti berjalan, halaman ringan tanpa gambar raster |
-| **Desain UI/UX dan estetika** (25%) | Maskot orisinal yang hidup, palet tenang, tombol tactile konsisten, koreografi scroll yang bercerita, aksesibilitas reduced-motion |
-| **Video demo** (20%) | Skenario 3–4 menit: lapor → BK → eskalasi → log audit |
+Pemetaan ke kriteria resmi **Babak Penyisihan**:
+
+| Kriteria | Bobot | Indikator penilaian | Bukti di Teman Bibo |
+| --- | :---: | --- | --- |
+| **Kesesuaian Tema & Solusi** | 25% | Kejelasan relevansi dengan salah satu sub-tema | Sub-Tema 1: transparansi (statistik publik), akuntabilitas (log audit, kesepakatan kerahasiaan), efisiensi (tenggat + eskalasi otomatis). Lihat [Tema dan sub-tema](#tema-dan-sub-tema). |
+| | | Kejelasan masalah dan dampak solusi | Masalah berbasis rujukan (P2G, studi Budi Luhur) dan [dampak terukur](#dampak-yang-ditawarkan) untuk lima kelompok pengguna |
+| **Fungsionalitas & Kinerja Web** | 30% | Akses lancar lewat tautan hosting | Deploy sejak awal pengerjaan; [Mode Demo](#-coba-sebagai-juri) supaya juri bisa menguji tanpa mendaftar |
+| | | Fitur utama berfungsi tanpa bug/error fatal | Uji end-to-end Playwright untuk alur lapor → BK → eskalasi → pantau; halaman error dan state kosong yang ramah |
+| | | Kecepatan pemuatan dan responsivitas | Ilustrasi 100% SVG inline tanpa gambar raster, font dioptimalkan `next/font`, layout mobile disusun ulang, target Lighthouse mobile ≥ 90 |
+| **Desain UI/UX & Estetika Visual** | 25% | Kemudahan navigasi dan kenyamanan antarmuka | Satu aksi utama per layar, bahasa yang tidak menghakimi, tombol bantuan darurat selalu terlihat |
+| | | Konsistensi tata letak, warna, tipografi (*Best Visual*) | [Sistem desain](#-sistem-desain): satu palet senja, satu aksen, satu keluarga huruf, tombol tactile, maskot orisinal yang hidup |
+| **Kelengkapan & Kualitas Video Demo** | 20% | Video jelas, runtut, informatif | [Skenario 8 adegan](#-skenario-video-demo) mengikuti alur status laporan |
+| | | Konsep produk mudah dipahami | Satu kalimat inti: *laporanmu sampai, dan ditindaklanjuti*, ditunjukkan langsung lewat eskalasi otomatis |
 
 ### Metrik keberhasilan
 
@@ -644,6 +749,31 @@ Target video 3–4 menit:
 | Akses laporan yang tercatat di log | 100% |
 | Kasus mendesak di urutan teratas antrean BK | 100% |
 | Bug fatal pada alur inti | 0 |
+
+---
+
+## ✅ Kepatuhan Ketentuan Lomba
+
+| Ketentuan | Pemenuhan |
+| --- | --- |
+| **Orisinalitas** | Karya orisinal tim, belum pernah dipublikasikan atau diikutsertakan di perlombaan lain |
+| **Kesesuaian tema** | Sub-Tema 1: Smart Governance & Public Service (SDG 16) |
+| **Teknologi** | Next.js, React, dan Tailwind CSS. **Tanpa website builder** (Wix, WordPress, dan sejenisnya) |
+| **Tanpa template** | Seluruh antarmuka, ilustrasi, dan maskot dirancang dan ditulis sendiri. scroll-craft dipakai sebagai mesin animasi scroll (pustaka JavaScript), bukan template tampilan |
+| **Aset** | Maskot Bibo, ilustrasi, ikon aplikasi, dan banner dibuat sendiri dalam SVG. Ikon antarmuka dari Lucide (lisensi ISC) dan huruf Plus Jakarta Sans (SIL Open Font License) |
+| **Konten** | Tanpa unsur SARA, pornografi, atau promosi. Tidak ada merek dagang pihak lain di dalam aplikasi |
+| **Hukum** | Tidak menyimpan alamat rumah, tidak memublikasikan identitas anak, tidak ada posting otomatis ke media sosial. Data demo adalah data dummy |
+| **Monorepo** | Antarmuka dan server ada dalam satu aplikasi Next.js di satu repositori |
+
+---
+
+## 🤖 Penggunaan AI dan Tanggung Jawab
+
+Sesuai ketentuan lomba, AI boleh digunakan dalam pembuatan web application. Tim Teman Bibo:
+
+- menggunakan asisten AI sebagai **alat bantu** penulisan kode dan dokumentasi, sementara keputusan produk, desain, dan arah visual ditentukan tim;
+- **bertanggung jawab penuh atas keamanan data pengguna**: otorisasi di server, minimisasi data anak, log audit, dan penyimpanan privat;
+- **memahami dan mampu menjelaskan** setiap bagian kode, serta siap menunjukkan dan mempertanggungjawabkan kode sumber saat verifikasi dan presentasi final.
 
 ---
 
