@@ -2,10 +2,12 @@
 
 <img src="docs/assets/banner.svg" alt="Teman Bibo: Laporanmu sampai, dan ditindaklanjuti." width="100%" />
 
-<br />
+<h1>Teman Bibo 🐘</h1>
 
-**Aplikasi perlindungan korban perundungan sekolah.**<br />
-Laporan sampai ke guru BK yang kamu percaya, dan otomatis naik ke Satgas kalau tidak ditangani tepat waktu.
+<h3>Tempat aman buat cerita.<br />Ceritamu sampai, dan ditindaklanjuti.</h3>
+
+Aplikasi web yang memastikan cerita korban perundungan di sekolah **sampai** ke guru BK yang kamu percaya,<br />
+dan **otomatis naik ke Satgas** kalau nggak ada yang menanggapi tepat waktu.
 
 <br />
 
@@ -20,18 +22,49 @@ Laporan sampai ke guru BK yang kamu percaya, dan otomatis naik ke Satgas kalau t
 
 <br />
 
-[Tentang](#-tentang-teman-bibo) ·
+[Surat dari Bibo](#-surat-kecil-dari-bibo) ·
+[Kenapa Ada](#-kenapa-teman-bibo-ada) ·
 [Coba Sebagai Juri](#-coba-sebagai-juri) ·
-[Kenalan dengan Bibo](#-kenalan-dengan-bibo) ·
+[Kenalan](#-kenalan-dengan-bibo) ·
 [Cuplikan](#-cuplikan-landing-page) ·
-[Fitur](#-fitur-utama) ·
 [Cara Kerja](#-cara-kerja) ·
-[Teknologi](#-arsitektur-dan-teknologi) ·
-[Desain](#-sistem-desain) ·
+[Rahasiamu Aman](#-rahasiamu-aman) ·
+[Di Balik Layar](#-di-balik-layar) ·
 [Menjalankan](#-menjalankan-secara-lokal) ·
 [Roadmap](#-roadmap)
 
 </div>
+
+---
+
+## 💌 Surat Kecil dari Bibo
+
+<table>
+<tr>
+<td width="200" align="center" valign="middle">
+<img src="docs/assets/bibo.svg" alt="Bibo, gajah kecil berwarna lavender, memegang surat dengan belalainya" width="180" />
+</td>
+<td valign="middle">
+
+> Hai, kamu. 👋
+>
+> Kalau ada yang bikin hari-harimu di sekolah terasa berat, entah diejek, dikucilkan, didorong, atau diserang lewat chat, **itu bukan salahmu.** Nggak ada yang pantas diperlakukan begitu.
+>
+> Wajar kok kalau kamu takut, malu, atau bingung harus cerita ke siapa. Banyak yang merasakan hal yang sama. Kamu nggak lemah karena merasa begitu.
+>
+> Di sini kamu boleh cerita pelan-pelan, **boleh tanpa nama**, dan **kamu sendiri yang memilih siapa yang boleh tahu.** Ceritamu akan Bibo antar sampai benar-benar ada yang menanggapi.
+>
+> **Kamu nggak sendirian. 💜**
+>
+> — Bibo 🐘
+
+</td>
+</tr>
+</table>
+
+> [!IMPORTANT]
+> **Lagi dalam bahaya sekarang?** Jangan tunggu laporan, langsung hubungi bantuan ya:
+> 📞 **SAPA 129** (KemenPPPA) · 💬 WhatsApp **08111-129-129** · 🚨 **Darurat 112**
 
 ---
 
@@ -45,36 +78,26 @@ Karya untuk **Babak Penyisihan Web Application Competition Techcomfest 2027**.
 | 🎬 Video demo (Google Drive, akses viewer) | _akan diisi setelah video selesai_ | 🗓️ |
 | 💻 Repositori GitHub (monorepo) | [github.com/MuhammadHadistRifannan/Teman-Bibo](https://github.com/MuhammadHadistRifannan/Teman-Bibo) | ✅ |
 
-> [!IMPORTANT]
-> **Dalam bahaya sekarang?** Jangan tunggu laporan. Hubungi langsung **SAPA 129** (KemenPPPA), WhatsApp **08111-129-129**, atau **Darurat 112**.
-
 ---
 
 ## Daftar Isi
 
+- [Surat Kecil dari Bibo](#-surat-kecil-dari-bibo)
 - [Tautan Pengumpulan Karya](#-tautan-pengumpulan-karya)
-- [Tentang Teman Bibo](#-tentang-teman-bibo)
+- [Kenapa Teman Bibo Ada?](#-kenapa-teman-bibo-ada)
   - [Tema dan sub-tema](#tema-dan-sub-tema)
-  - [Masalah](#masalah)
+  - [Yang sering terjadi](#yang-sering-terjadi)
   - [Celah yang kami isi](#celah-yang-kami-isi)
-  - [Dampak yang ditawarkan](#dampak-yang-ditawarkan)
-  - [Prinsip desain](#prinsip-desain)
+  - [Dampak yang ingin kami wujudkan](#dampak-yang-ingin-kami-wujudkan)
+  - [Janji kami](#janji-kami)
 - [Coba Sebagai Juri](#-coba-sebagai-juri)
 - [Kenalan dengan Bibo](#-kenalan-dengan-bibo)
 - [Cuplikan Landing Page](#-cuplikan-landing-page)
 - [Fitur Utama](#-fitur-utama)
 - [Cara Kerja](#-cara-kerja)
-  - [Alur status laporan](#alur-status-laporan)
-  - [Peran dan hak akses](#peran-dan-hak-akses)
-- [Privasi dan Keamanan](#-privasi-dan-keamanan)
-- [Arsitektur dan Teknologi](#-arsitektur-dan-teknologi)
-  - [Model data](#model-data)
+- [Rahasiamu Aman](#-rahasiamu-aman)
+- [Di Balik Layar](#-di-balik-layar)
 - [Sistem Desain](#-sistem-desain)
-  - [Arah visual](#arah-visual)
-  - [Palet warna](#palet-warna)
-  - [Tombol tactile](#tombol-tactile)
-  - [Koreografi scroll](#koreografi-scroll)
-  - [Aksesibilitas](#aksesibilitas)
 - [Struktur Proyek](#-struktur-proyek)
 - [Menjalankan Secara Lokal](#-menjalankan-secara-lokal)
 - [Roadmap](#-roadmap)
@@ -85,11 +108,13 @@ Karya untuk **Babak Penyisihan Web Application Competition Techcomfest 2027**.
 - [Referensi](#-referensi)
 - [Kredit](#-kredit)
 
----
+<img src="docs/assets/divider.svg" alt="" width="100%" />
 
-## 🌙 Tentang Teman Bibo
+## 🌙 Kenapa Teman Bibo Ada?
 
-**Teman Bibo** memastikan laporan perundungan di sekolah **sampai** ke guru BK yang dipercaya korban, dan **otomatis naik ke Satgas** bila tidak ditangani tepat waktu.
+Banyak anak yang dirundung di sekolah memilih diam. Bukan karena mereka nggak berani, tapi karena **nggak ada jalur yang terasa aman**, dan kalaupun sudah cerita, belum tentu ada yang menindaklanjuti.
+
+**Teman Bibo** hadir untuk dua hal sederhana: bikin **bercerita jadi aman**, dan memastikan **cerita itu nggak berhenti di satu orang**.
 
 Dibuat untuk **Web Application Competition Techcomfest 2027**, diselenggarakan UKM Polytechnic Computer Club, Politeknik Negeri Semarang.
 
@@ -99,18 +124,18 @@ Dibuat untuk **Web Application Competition Techcomfest 2027**, diselenggarakan U
 | --- | --- |
 | **Tema utama** | *Champions of the Deep: Pioneer of Ultimate Tech Core* |
 | **Tema lomba** | *Dive into the Ultimate Tech Core of Digital Innovation* |
-| **Sub-tema yang dipilih** | **Sub-Tema 1: Smart Governance & Public Service**, *Web Innovation for Efficient and Transparent Public Services* |
+| **Sub-tema pilihan kami** | **Sub-Tema 1: Smart Governance & Public Service**, *Web Innovation for Efficient and Transparent Public Services* |
 | **SDG terkait** | **SDG 16: Peace, Justice, and Strong Institutions** |
 
-**Kenapa Sub-Tema 1?** Layanan perlindungan siswa di sekolah adalah **layanan publik pendidikan**. Permendikbudristek 46/2023 sudah mewajibkan TPPK dan Satgas PPKSP. Masalahnya ada di **tata kelola**: tidak ada yang bisa memastikan laporan benar-benar ditangani, oleh siapa, dan dalam berapa lama. Teman Bibo menjawab tiga fokus sub-tema ini secara langsung:
+**Kenapa Sub-Tema 1?** Melindungi siswa dari perundungan adalah **layanan publik pendidikan**. Aturannya sudah ada: Permendikbudristek 46/2023 mewajibkan TPPK di sekolah dan Satgas PPKSP di daerah. Yang masih bolong adalah **tata kelolanya**: siapa yang menangani, berapa lama, dan apa yang terjadi kalau laporan dibiarkan.
 
 | Fokus Sub-Tema 1 | Wujudnya di Teman Bibo |
 | --- | --- |
-| **Transparansi** | Pelapor melihat status laporannya berubah secara langsung. Publik melihat **dashboard statistik anonim** per sekolah: jumlah laporan, persen tertangani, waktu respons, dan kasus yang lewat tenggat. |
-| **Akuntabilitas** | Setiap pembukaan laporan tercatat di **log audit tambah-saja**. BK wajib menyetujui **kesepakatan kerahasiaan**, dan kasus hanya bisa ditutup dengan **alasan tertulis dan persetujuan korban**. |
-| **Efisiensi** | Laporan langsung masuk ke BK pilihan korban dengan **tenggat 24 jam**. Kasus yang terlambat **naik ke Satgas otomatis** tanpa birokrasi manual. |
+| 🔍 **Transparansi** | Kamu bisa lihat sendiri status laporanmu berubah, tanpa harus nanya ke siapa-siapa. Publik bisa lihat **statistik anonim** per sekolah: berapa laporan masuk, berapa yang tertangani, seberapa cepat responsnya. |
+| 🧾 **Akuntabilitas** | Setiap kali laporan dibuka, tercatat di **log audit yang nggak bisa dihapus**. Guru BK wajib **janji jaga rahasia** dulu, dan kasus cuma bisa ditutup dengan **alasan tertulis dan persetujuanmu**. |
+| ⚡ **Efisiensi** | Laporan langsung masuk ke BK pilihanmu dengan **tenggat 24 jam**. Kalau lewat, kasusnya **naik ke Satgas otomatis**, tanpa birokrasi manual. |
 
-### Masalah
+### Yang sering terjadi
 
 <table>
 <tr>
@@ -125,51 +150,51 @@ Dibuat untuk **Web Application Competition Techcomfest 2027**, diselenggarakan U
 
 ### 😶
 **Malu**<br />
-<sub>Rasanya lebih mudah pura-pura tidak terjadi apa-apa.</sub>
+<sub>Rasanya lebih gampang pura-pura nggak terjadi apa-apa.</sub>
 
 </td>
 <td width="33%" align="center">
 
 ### 🧭
-**Tidak tahu harus ke mana**<br />
-<sub>Tidak ada jalur yang terasa aman.</sub>
+**Bingung harus ke mana**<br />
+<sub>Nggak ada jalur yang terasa aman.</sub>
 
 </td>
 </tr>
 </table>
 
-Permendikbudristek 46/2023 sudah mewajibkan **TPPK** di sekolah dan **Satgas** di pemerintah daerah. Namun P2G menilai TPPK masih administratif dan formalitas, dan studi lain mencatat siswa enggan melapor karena takut, malu, atau tidak tahu mekanisme yang aman. Laporan yang sudah masuk pun belum tentu ditindaklanjuti.
+P2G menilai TPPK di banyak sekolah masih sebatas formalitas, dan penelitian mencatat siswa enggan melapor karena takut, malu, atau nggak tahu mekanisme yang aman. Jadi masalahnya bukan cuma soal berani lapor, tapi juga **apakah laporannya benar-benar ditangani**.
 
 ### Celah yang kami isi
 
-Kanal lapor sudah banyak. Yang belum terjamin adalah **akuntabilitas tindak lanjut**:
+Tempat lapor sebenarnya sudah banyak. Yang belum ada adalah **jaminan tindak lanjut**:
 
-| Pertanyaan | Jawaban Teman Bibo |
+| Yang biasanya bikin ragu | Jawaban Teman Bibo |
 | --- | --- |
-| Siapa yang menangani? | Guru BK **yang dipilih korban sendiri**, dari daftar BK terverifikasi |
-| Dalam berapa lama? | Setiap laporan punya **tenggat**: bawaan 24 jam untuk konfirmasi, lebih pendek untuk kasus mendesak |
-| Apa yang terjadi bila dibiarkan? | **Eskalasi otomatis ke Satgas PPKSP**, tanpa perlu ada yang menekan tombol |
-| Siapa yang membuka laporanku? | **Log audit tambah-saja**: siapa, melakukan apa, kapan. Tidak bisa dihapus dari aplikasi |
+| *“Nanti siapa yang baca?”* | Guru BK **yang kamu pilih sendiri**, dari daftar BK yang sudah diverifikasi |
+| *“Kapan ditanggapinya?”* | Setiap laporan punya **tenggat**: 24 jam untuk konfirmasi, lebih cepat kalau kasusnya mendesak |
+| *“Kalau dicuekin gimana?”* | Kasusnya **naik ke Satgas PPKSP otomatis**. Nggak perlu ada yang menekan tombol |
+| *“Siapa aja yang buka laporanku?”* | Semua tercatat di **log audit**: siapa, ngapain, kapan. Nggak bisa dihapus dari aplikasi |
 
-### Dampak yang ditawarkan
+### Dampak yang ingin kami wujudkan
 
-| Untuk | Dampak |
+| Untuk | Dampaknya |
 | --- | --- |
-| 🧒 **Siswa korban** | Bisa melapor **dalam kurang dari 3 menit**, boleh anonim, dan tahu laporannya diproses tanpa harus bertanya ke siapa pun |
-| 👩‍🏫 **Guru BK** | Antrean kasus yang jelas dengan hitung mundur tenggat dan kasus mendesak di urutan teratas |
-| 🛡️ **Satgas PPKSP** | Menerima kasus yang terabaikan **secara otomatis**, lengkap dengan ringkasan dan riwayat tindakan BK |
-| 🏫 **Sekolah dan dinas** | Angka penanganan yang terukur sebagai dasar evaluasi TPPK |
-| 🌏 **Publik dan orang tua** | Bisa menilai keseriusan sekolah menangani perundungan, **tanpa membuka identitas anak** |
+| 🧒 **Kamu, siswa** | Bisa cerita **kurang dari 3 menit**, boleh tanpa nama, dan tahu ceritamu sedang diproses |
+| 👩‍🏫 **Guru BK** | Antrean kasus yang jelas, ada hitung mundur tenggat, dan kasus mendesak selalu di paling atas |
+| 🛡️ **Satgas PPKSP** | Kasus yang terabaikan datang **otomatis**, lengkap dengan ringkasan dan riwayat tindakan BK |
+| 🏫 **Sekolah dan dinas** | Angka penanganan yang terukur, bisa jadi dasar evaluasi TPPK |
+| 🌏 **Orang tua dan publik** | Bisa menilai seberapa serius sekolah menangani perundungan, **tanpa membuka identitas anak** |
 
-**Target terukur:** konfirmasi BK ≤ 24 jam, 100% kasus lewat tenggat tereskalasi otomatis, dan 100% akses laporan tercatat di log.
+**Target kami:** BK mengonfirmasi ≤ 24 jam, **100%** kasus yang lewat tenggat naik otomatis, dan **100%** akses laporan tercatat.
 
-### Prinsip desain
+### Janji kami
 
-1. 🙈 **Korban memilih siapa yang tahu identitasnya**: anonim (hanya kode laporan) atau dengan nama.
-2. 📜 **Setiap akses ke laporan tercatat** dan tidak bisa dihapus.
-3. ⏱️ **Eskalasi bergantung pada tenggat sistem**, bukan pada kemauan baik satu orang.
-4. 🏠 **Data anak seminimal mungkin**: tidak ada alamat rumah korban atau terlapor.
-5. 💬 **Bahasa yang menenangkan dan tidak menghakimi**, karena pembacanya anak yang sedang terluka.
+1. 🙈 **Kamu yang memilih siapa yang tahu.** Mau anonim (cuma pakai kode) atau pakai nama, terserah kamu.
+2. 📜 **Setiap yang membuka laporanmu tercatat**, dan catatannya nggak bisa dihapus.
+3. ⏱️ **Nggak bergantung pada kemauan baik satu orang.** Yang menentukan adalah tenggat sistem.
+4. 🏠 **Data seminimal mungkin.** Kami nggak menyimpan alamat rumahmu atau alamat terlapor.
+5. 💬 **Nggak menghakimi.** Semua kalimat di aplikasi ini ditulis untuk menenangkan, bukan menyalahkan.
 
 ---
 
@@ -178,21 +203,14 @@ Kanal lapor sudah banyak. Yang belum terjamin adalah **akuntabilitas tindak lanj
 > [!NOTE]
 > Fitur ini sedang dibangun (lihat [Roadmap](#-roadmap)). Bagian ini akan diperbarui dengan tautan hosting setelah deploy.
 
-Alur Teman Bibo melibatkan empat peran dan tenggat 24 jam, jadi aplikasi menyediakan **Mode Demo** supaya seluruh alur bisa diuji dalam beberapa menit:
+Alur Teman Bibo melibatkan empat peran dan tenggat 24 jam. Supaya Bapak/Ibu juri nggak perlu bikin empat akun lalu menunggu sehari, kami siapkan **Mode Demo**:
 
-1. Buka halaman **Masuk**, lalu pilih **Masuk sebagai Siswa / Guru BK / Satgas / Admin**. Semua akun berisi **data dummy**, tanpa perlu mendaftar.
+1. Buka **Masuk**, lalu pilih **Masuk sebagai Siswa / Guru BK / Satgas / Admin**. Semuanya pakai **data dummy**, tanpa perlu daftar.
 2. Sebagai **Siswa**, buat laporan anonim dan catat **kode laporan** yang muncul.
-3. Buka **Pantau laporan**, masukkan kode itu, dan lihat statusnya *Diterima*.
-4. Tekan tombol **⏩ Majukan waktu 24 jam** di panel demo.
-5. Lihat statusnya berubah menjadi **Dieskalasi**. Masuk sebagai **Satgas** untuk melihat kasusnya di antrean, lalu sebagai **Admin** untuk melihat jejaknya di **log audit**.
-6. Buka **Statistik** untuk melihat angka penanganan yang ikut berubah.
-
-| Peran demo | Yang bisa dicoba |
-| --- | --- |
-| 🧒 Siswa | Lapor anonim / dengan nama, pilih BK, chat, check-in |
-| 👩‍🏫 Guru BK | Setujui kesepakatan kerahasiaan, konfirmasi, catat tindakan, tutup kasus |
-| 🛡️ Satgas | Antrean kasus eskalasi, ringkasan kasus, tindak lanjut resmi |
-| 🗂️ Admin | Verifikasi akun BK dan Satgas, log audit, pengaturan tenggat |
+3. Buka **Pantau laporan**, masukkan kodenya, dan lihat statusnya *Diterima*.
+4. Tekan **⏩ Majukan waktu 24 jam** di panel demo.
+5. Lihat statusnya berubah jadi **Dieskalasi**. Masuk sebagai **Satgas** untuk melihat kasusnya di antrean, lalu sebagai **Admin** untuk melihat jejaknya di **log audit**.
+6. Buka **Statistik** dan lihat angka penanganannya ikut berubah.
 
 ---
 
@@ -205,16 +223,16 @@ Alur Teman Bibo melibatkan empat peran dan tenggat 24 jam, jadi aplikasi menyedi
 </td>
 <td>
 
-**Bibo** adalah gajah kecil berwarna lavender dengan syal tangerine. Ia **mau mendengarkan tanpa menghakimi**, lalu mengantar ceritamu ke guru BK pilihanmu.
+Ini **Bibo**, gajah kecil berwarna lavender yang selalu pakai syal oranye. Dia **suka mendengarkan dan nggak pernah menghakimi.** Tugasnya mengantar ceritamu ke guru BK pilihanmu, dan memastikan cerita itu nggak dilupakan.
 
-Kenapa gajah? Gajah dikenal **tidak pernah lupa** dan **selalu menjaga kawanannya**, dua hal yang ingin dijanjikan aplikasi ini: setiap laporan diingat sampai tuntas, dan tidak ada yang ditinggal sendirian.
+**Kenapa gajah?** Gajah terkenal **nggak pernah lupa** dan **selalu menjaga kawanannya.** Itu janji Teman Bibo juga: setiap cerita diingat sampai tuntas, dan nggak ada yang ditinggal sendirian.
 
-**Kepribadian:** hangat, sabar, sedikit pemalu, selalu di pihak korban.
+**Sifatnya:** hangat, sabar, sedikit pemalu, dan selalu ada di pihakmu.
 
-**Yang Bibo bawa:**
-- ✉️ Surat bersegel hati: ceritamu
-- 🎟️ Tiket laporan kosong: undangan untuk mulai
-- 🧣 Syal tangerine: warna aksen utama aplikasi
+**Yang selalu Bibo bawa:**
+- ✉️ Surat bersegel hati, yaitu ceritamu
+- 🎟️ Tiket laporan kosong, ajakan untuk mulai
+- 🧣 Syal oranye, warna utama aplikasi ini
 
 </td>
 </tr>
@@ -222,14 +240,14 @@ Kenapa gajah? Gajah dikenal **tidak pernah lupa** dan **selalu menjaga kawananny
 
 ### Bibo itu hidup
 
-Bibo bukan gambar diam. Semua animasinya dibuat dengan SVG dan CSS, tanpa library animasi dan tanpa file gambar tambahan.
+Bibo bukan gambar diam. Semua gerakannya dibuat pakai SVG dan CSS, tanpa library animasi dan tanpa file gambar tambahan.
 
-| Ekspresi | Tampilan | Pemicu |
+| Ekspresi | Tampilan | Kapan muncul |
 | --- | --- | --- |
-| 👀 **Menatapmu** | <img src="docs/screenshots/bibo-look.jpg" width="220" alt="Bibo melirik ke arah kursor" /> | Pupil mengikuti posisi mouse; wajah dan alis ikut menoleh. Di HP, Bibo melirik ke sana kemari sendiri. |
-| 😊 **Senang** | <img src="docs/screenshots/bibo-happy.jpg" width="220" alt="Bibo tersenyum dengan mata menyipit" /> | Kursor di atas tombol mana pun atau di atas Bibo: mata menyipit, mulut tersenyum lebar, pipi merona, badan memantul. |
+| 👀 **Menatapmu** | <img src="docs/screenshots/bibo-look.jpg" width="220" alt="Bibo melirik ke arah kursor" /> | Matanya mengikuti mouse-mu, dan wajah serta alisnya ikut menoleh. Di HP, Bibo celingukan sendiri. |
+| 😊 **Senang** | <img src="docs/screenshots/bibo-happy.jpg" width="220" alt="Bibo tersenyum dengan mata menyipit" /> | Arahkan kursor ke tombol mana pun atau ke Bibo: matanya menyipit, senyumnya melebar, pipinya merona, dan badannya memantul kecil. |
 
-**Animasi diam yang selalu berjalan** (masing-masing dengan periode berbeda supaya tidak terasa berulang):
+**Gerakan yang selalu jalan**, masing-masing dengan tempo sendiri supaya nggak terasa berulang:
 
 - 🫁 bernapas pelan
 - 👂 telinga mengepak
@@ -239,7 +257,7 @@ Bibo bukan gambar diam. Semua animasinya dibuat dengan SVG dan CSS, tanpa librar
 - 🌱 rambut kecil di kepala bergoyang
 - 🧣 ujung syal berkibar
 
-**Gestur acak setiap 3–6 detik:** lompat kecil 🦘, kibasan telinga cepat 👂, atau melambaikan surat ✉️.
+**Gestur acak setiap 3–6 detik:** lompat kecil 🦘, kibasan telinga 👂, atau melambaikan surat ✉️.
 
 ### Teman-teman Bibo
 
@@ -247,22 +265,24 @@ Bibo bukan gambar diam. Semua animasinya dibuat dengan SVG dan CSS, tanpa librar
 <img src="docs/screenshots/friends.jpg" alt="Dua gajah kecil duduk di dekat lentera: yang biru bercerita, yang merah muda mendengarkan" width="420" />
 </div>
 
-Di hero, dua gajah kecil duduk di dekat lentera. Yang **biru** sedang bercerita: mulutnya bergerak, alisnya naik-turun, belalainya ikut menjelaskan. Yang **merah muda** mendengarkan sambil mengangguk, dan sesekali muncul hati kecil di atas kepalanya. Adegan ini menggambarkan inti aplikasi: **bercerita itu aman, dan ada yang mendengarkan.**
+Di dekat lentera, dua gajah kecil sedang ngobrol. Yang **biru** lagi cerita: mulutnya bergerak, alisnya naik-turun, belalainya ikut menjelaskan. Yang **merah muda** mendengarkan sambil mengangguk, dan sesekali muncul hati kecil di atas kepalanya.
+
+Itu inti Teman Bibo: **bercerita itu aman, dan selalu ada yang mau mendengarkan.** 💜
 
 > [!NOTE]
 > Bibo dan seluruh ilustrasi adalah desain orisinal proyek ini, digambar langsung sebagai SVG di [`components/brand/bibo.tsx`](components/brand/bibo.tsx) dan [`components/landing/hero-planes.tsx`](components/landing/hero-planes.tsx).
 
----
+<img src="docs/assets/divider.svg" alt="" width="100%" />
 
 ## 📸 Cuplikan Landing Page
 
-Landing page disusun sebagai **perjalanan satu laporan**, dari senja ke malam lalu kembali ke senja. Setiap section menyambung ke section berikutnya tanpa garis potong.
+Landing page-nya kami susun seperti **perjalanan satu cerita**: dari senja, lewat malam yang panjang, lalu kembali hangat di api unggun. Setiap bagian menyambung mulus ke bagian berikutnya.
 
 ### Hero: “Berat ya, memendamnya sendirian?”
 
 <div align="center">
 <img src="docs/screenshots/hero-scroll.gif" alt="Animasi scroll hero: judul terbelah, surat Bibo terbang sebagai pesawat kertas, kamera mendongak ke langit" width="720" />
-<br /><sub>Saat di-scroll, judul terbelah, surat Bibo lepas menjadi pesawat kertas, dan kamera mendongak mengikutinya ke langit.</sub>
+<br /><sub>Begitu di-scroll, judulnya terbelah, surat Bibo terbang jadi pesawat kertas, dan kamera ikut mendongak ke langit.</sub>
 </div>
 
 <br />
@@ -271,167 +291,182 @@ Landing page disusun sebagai **perjalanan satu laporan**, dari senja ke malam la
 
 <table>
 <tr>
-<td width="50%"><img src="docs/screenshots/02-letter.jpg" alt="Pesawat kertas terbang menembus judul" /><br /><sub><b>Surat diantar.</b> Pesawat kertas menembus judul yang terbelah.</sub></td>
-<td width="50%"><img src="docs/screenshots/03-beat.jpg" alt="Kalimat penguat: Yang terjadi padamu bukan salahmu" /><br /><sub><b>Berpihak pada korban.</b> “Yang terjadi padamu bukan salahmu. Kamu berhak merasa aman, dan Bibo ada di pihakmu.”</sub></td>
+<td width="50%"><img src="docs/screenshots/02-letter.jpg" alt="Pesawat kertas terbang menembus judul" /><br /><sub><b>Ceritamu diantar.</b> Pesawat kertas menembus judul yang terbelah.</sub></td>
+<td width="50%"><img src="docs/screenshots/03-beat.jpg" alt="Kalimat penguat: Yang terjadi padamu bukan salahmu" /><br /><sub><b>Di pihakmu.</b> “Yang terjadi padamu bukan salahmu. Kamu berhak merasa aman, dan Bibo ada di pihakmu.”</sub></td>
 </tr>
 </table>
 
-### Perjalanan laporan
+### Perjalanan sebuah laporan
 
 <table>
 <tr>
-<td width="50%"><img src="docs/screenshots/04-silence.jpg" alt="Section Banyak yang memilih diam" /><br /><sub><b>2 · Diam.</b> Tiga alasan korban tidak melapor, dengan rujukan.</sub></td>
-<td width="50%"><img src="docs/screenshots/05-identity.jpg" alt="Section Kamu yang memilih siapa yang tahu, dengan tombol anonim" /><br /><sub><b>3 · Diterima.</b> Nama pelapor berganti menjadi kode <code>BIBO-7K2Q</code> huruf demi huruf saat memilih anonim.</sub></td>
+<td width="50%"><img src="docs/screenshots/04-silence.jpg" alt="Bagian Banyak yang memilih diam" /><br /><sub><b>2 · Diam.</b> Tiga alasan kenapa banyak yang memilih nggak cerita, lengkap dengan rujukannya.</sub></td>
+<td width="50%"><img src="docs/screenshots/05-identity.jpg" alt="Bagian Kamu yang memilih siapa yang tahu, dengan tombol anonim" /><br /><sub><b>3 · Diterima.</b> Pilih anonim, dan namamu berganti jadi kode <code>BIBO-7K2Q</code> huruf demi huruf.</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/screenshots/06-handled.jpg" alt="Rel kartu tahapan penanganan" /><br /><sub><b>4 · Ditangani.</b> Rel horizontal lima tahap: janji rahasia, konfirmasi, ngobrol, tatap muka, selesai.</sub></td>
-<td width="50%"><img src="docs/screenshots/07-peak-wait.jpg" alt="Jam tenggat menghitung mundur" /><br /><sub><b>5 · Tenggat.</b> Jam 24 jam menghitung mundur seiring scroll. Laporan belum dibuka.</sub></td>
+<td width="50%"><img src="docs/screenshots/06-handled.jpg" alt="Rel kartu tahapan penanganan" /><br /><sub><b>4 · Ditangani.</b> Lima langkah yang seharusnya terjadi: janji rahasia, konfirmasi, ngobrol, tatap muka, selesai.</sub></td>
+<td width="50%"><img src="docs/screenshots/07-peak-wait.jpg" alt="Jam tenggat menghitung mundur" /><br /><sub><b>5 · Tenggat.</b> Jam 24 jam menghitung mundur seiring scroll. Laporannya belum dibuka…</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/screenshots/08-peak-escalated.jpg" alt="Tiket pindah ke jalur Satgas dengan cap Dieskalasi otomatis" /><br /><sub><b>Puncak.</b> Tenggat habis: tiket melompat ke jalur Satgas PPKSP, dicap <i>Dieskalasi otomatis</i>, dan log audit tercatat.</sub></td>
-<td width="50%"><img src="docs/screenshots/09-guarded.jpg" alt="Section Yang dijaga sejak awal" /><br /><sub><b>6 · Terjaga.</b> Log audit, tanpa alamat rumah, bukan diagnosis, angka terbuka dan nama tertutup.</sub></td>
+<td width="50%"><img src="docs/screenshots/08-peak-escalated.jpg" alt="Tiket pindah ke jalur Satgas dengan cap Dieskalasi otomatis" /><br /><sub><b>Puncaknya.</b> Tenggat habis: tiket melompat ke jalur Satgas PPKSP, dicap <i>Dieskalasi otomatis</i>, dan semuanya tercatat.</sub></td>
+<td width="50%"><img src="docs/screenshots/09-guarded.jpg" alt="Bagian Yang dijaga sejak awal" /><br /><sub><b>6 · Terjaga.</b> Log audit, tanpa alamat rumah, bukan diagnosis, angka terbuka dan nama tertutup.</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/screenshots/10-close.jpg" alt="Section penutup Ceritanya mulai dari kamu" /><br /><sub><b>7 · Mulai.</b> Bibo duduk memegang tiket kosong, ajakan melapor, dan kontak bantuan darurat.</sub></td>
+<td width="50%"><img src="docs/screenshots/10-close.jpg" alt="Bagian penutup Ceritanya mulai dari kamu" /><br /><sub><b>7 · Mulai.</b> Bibo menunggu dengan tiket kosong, ditambah kontak bantuan darurat.</sub></td>
 <td width="50%"><img src="docs/screenshots/11-campfire.jpg" alt="Adegan api unggun penutup: Kamu nggak sendirian" /><br /><sub><b>Penutup.</b> Semua berkumpul di api unggun: “Kamu nggak sendirian.”</sub></td>
 </tr>
 </table>
 
-### Di HP
+### Nyaman juga di HP
 
 <div align="center">
 <img src="docs/screenshots/mobile-strip.jpg" alt="Empat tampilan landing page di HP: hero, pilihan anonim, eskalasi, dan penutup" width="100%" />
-<br /><sub>Komposisi mobile disusun ulang, bukan sekadar diperkecil: tombol bertumpuk, jalur tenggat vertikal, dan Bibo di bawah tombol.</sub>
+<br /><sub>Tampilan HP disusun ulang, bukan sekadar diperkecil: tombol bertumpuk, jalur tenggat vertikal, dan Bibo di bawah tombol.</sub>
 </div>
 
 ---
 
 ## ✨ Fitur Utama
 
-Prioritas mengikuti PRD. **P0** wajib ada di demo, **P1** dikerjakan bila waktu cukup, **P2** adalah pengembangan lanjutan.
+**P0** wajib ada di demo, **P1** dikerjakan kalau waktunya cukup, dan **P2** untuk pengembangan berikutnya.
 
-| | Fitur | Prioritas | Keterangan |
+| | Fitur | Prioritas | Gunanya buat kamu |
 | :---: | --- | :---: | --- |
-| 🔐 | Login dan peran (siswa, BK, Satgas, admin) | P0 | Peran disimpan di database |
-| 🕶️ | Laporan **anonim** atau **dengan nama** + kode laporan | P0 | Pantau status dan balas pesan lewat kode, tanpa login identitas |
-| 👩‍🏫 | Pilih penerima dari daftar **BK terverifikasi** | P0 | Daftar dikelola admin sekolah |
-| 🤝 | **Kesepakatan kerahasiaan** + log akses | P0 | BK wajib menyetujui sebelum membuka laporan dengan nama |
-| 🎫 | Tiket status + **tenggat respons** | P0 | Diterima → Dikonfirmasi → Ditangani → Selesai / Dieskalasi |
-| 💬 | **Chat konseling** di dalam laporan | P0 | Polling berkala dulu |
-| 🚨 | **Eskalasi otomatis** ke Satgas | P0 | pg_cron Supabase tiap menit + pengecekan saat halaman dibuka |
-| 📊 | **Dashboard statistik anonim** per sekolah | **P0** | Bukti transparansi untuk Sub-Tema 1: jumlah laporan, persen tertangani, waktu respons |
-| 🧑‍⚖️ | **Mode Demo** + majukan waktu | **P0** | Juri bisa menguji keempat peran dan eskalasi tanpa menunggu 24 jam |
-| 🩷 | Check-in status + banner kasus mendesak | P1 | Berbasis aturan, **bukan diagnosis** |
-| 📎 | Unggah gambar dan dokumen privat | P1 | Penyimpanan privat, tautan bertanda tangan, EXIF dihapus |
+| 🕶️ | Lapor **anonim** atau **pakai nama** + kode laporan | P0 | Pantau status dan balas pesan cuma pakai kode, tanpa login identitas |
+| 👩‍🏫 | Pilih sendiri **guru BK terverifikasi** | P0 | Ceritamu sampai ke orang yang kamu percaya |
+| 🤝 | **Janji kerahasiaan** + catatan akses | P0 | BK harus setuju jaga rahasia dulu sebelum bisa membuka laporan yang pakai nama |
+| 🎫 | Status laporan + **tenggat respons** | P0 | Diterima → Dikonfirmasi → Ditangani → Selesai / Dieskalasi |
+| 💬 | **Ngobrol dengan BK** di dalam laporan | P0 | Konseling lewat chat, tetap bisa walau anonim |
+| 🚨 | **Naik ke Satgas otomatis** | P0 | Kalau tenggat lewat, kasusmu nggak berhenti di satu orang |
+| 📊 | **Statistik publik anonim** per sekolah | P0 | Bukti transparansi: jumlah laporan, persen tertangani, waktu respons |
+| 🧑‍⚖️ | **Mode Demo** + majukan waktu | P0 | Juri bisa mencoba keempat peran dan eskalasi tanpa menunggu 24 jam |
+| 🔐 | Login dan peran (siswa, BK, Satgas, admin) | P0 | Setiap orang cuma melihat yang memang jadi haknya |
+| 🩷 | Check-in perasaan + banner kasus mendesak | P1 | Kalau kamu lagi butuh bantuan cepat, BK melihatmu duluan. **Bukan diagnosis** |
+| 📎 | Kirim bukti gambar atau dokumen secara privat | P1 | Disimpan privat, info lokasi di foto (EXIF) dihapus |
 | 🛡️ | Panel Satgas untuk kasus eskalasi | P1 | Ringkasan kasus, tanpa alamat |
-| 📱 | Notifikasi WhatsApp | P2 | Opsional, isi minimal |
-| ⚡ | Chat real-time (WebSocket) | P2 | Pengganti polling |
+| 📱 | Notifikasi WhatsApp | P2 | Opsional, isinya seminimal mungkin |
+| ⚡ | Chat real-time | P2 | Pengganti polling |
 
-**Yang sengaja tidak dibangun:** posting otomatis ke media sosial (risiko identitas anak dan pencemaran nama baik), penyimpanan alamat rumah, diagnosis kesehatan mental, dan penjatuhan sanksi oleh aplikasi.
+**Yang sengaja nggak kami buat:** posting otomatis ke media sosial (bisa membuka identitas anak dan berisiko pencemaran nama baik), penyimpanan alamat rumah, diagnosis kesehatan mental, dan pemberian sanksi oleh aplikasi.
 
----
+<img src="docs/assets/divider.svg" alt="" width="100%" />
 
 ## 🔄 Cara Kerja
 
-### Alur status laporan
+<img src="docs/assets/journey.svg" alt="Peta perjalanan cerita: Lapor, Diterima, Dikonfirmasi, Ditangani, Selesai, dengan cabang otomatis ke Satgas PPKSP kalau 24 jam lewat" width="100%" />
 
-Setiap laporan bergerak lewat lima status. Kasus yang terlambat atau memburuk **selalu berakhir di Satgas**, tidak berhenti di satu orang.
+Setiap cerita bergerak lewat lima status. Satu hal yang paling penting: **kalau terlambat atau makin parah, kasusnya selalu sampai ke Satgas.** Nggak akan mentok di satu orang.
 
-```mermaid
-stateDiagram-v2
-    direction LR
-    [*] --> Diterima: Siswa mengirim laporan<br/>(anonim / dengan nama)
-    Diterima --> Dikonfirmasi: BK setuju kerahasiaan<br/>lalu menekan Konfirmasi
-    Diterima --> Dieskalasi: ⏱️ Tenggat 24 jam habis
-    Dikonfirmasi --> Ditangani: Penilaian awal,<br/>chat, tatap muka
-    Ditangani --> Selesai: Alasan tertulis<br/>+ korban setuju
-    Selesai --> Ditangani: Korban belum setuju
-    Ditangani --> Dieskalasi: Kasus berat / memburuk
-    Dieskalasi --> [*]: Satgas PPKSP<br/>menindaklanjuti resmi
-    Selesai --> [*]
-```
+1. **Lapor.** Kamu memilih anonim atau pakai nama, memilih guru BK, lalu kirim. Kalau anonim, kamu dapat **kode laporan** untuk memantau.
+2. **Diterima.** Jam tenggat mulai jalan: 24 jam, atau lebih cepat kalau kasusnya mendesak.
+3. **Dikonfirmasi.** BK **berjanji menjaga rahasia** dulu, baru menekan Konfirmasi. Janji itu dan waktunya tercatat.
+4. **Ditangani.** BK mendengarkan, ngobrol denganmu lewat chat, mencatat tindakan, dan bisa mengajak ketemu langsung. **Mau atau nggak, kamu yang memutuskan.**
+5. **Selesai.** Kasus cuma bisa ditutup dengan alasan tertulis **dan persetujuanmu.** Kalau kamu belum merasa beres, kasusnya kembali ditangani.
+6. **Eskalasi.** Kalau tenggat lewat, keadaan memburuk, atau BK menilai kasusnya berat, status jadi *Dieskalasi* dan kasus masuk antrean Satgas dengan ringkasan, tanpa alamat rumah.
 
-1. **Lapor.** Siswa memilih anonim atau dengan nama, memilih BK terverifikasi, dan mengirim laporan. Laporan anonim mendapat **kode laporan**.
-2. **Diterima.** Sistem menetapkan tenggat respons: bawaan 24 jam, lebih pendek untuk kasus mendesak.
-3. **Dikonfirmasi.** BK menyetujui kesepakatan kerahasiaan, lalu menekan Konfirmasi. Persetujuan dan waktunya tercatat di log audit.
-4. **Ditangani.** BK mengisi penilaian awal, berkonsultasi lewat chat, mencatat tindakan, dan dapat mengajak tatap muka.
-5. **Selesai atau lanjut.** Kasus hanya ditutup dengan alasan tertulis **dan** konfirmasi korban.
-6. **Eskalasi.** Jika tenggat terlewat, kondisi memburuk, atau BK menandai kasus berat, status menjadi *Dieskalasi* dan kasus masuk antrean Satgas dengan ringkasan, tanpa alamat rumah.
+### Tenggat yang nggak bisa dicuekin
+
+<img src="docs/assets/deadline.svg" alt="Animasi simulasi: jam tenggat habis, tiket laporan pindah dari jalur Guru BK ke jalur Satgas PPKSP dengan cap Dieskalasi otomatis" width="100%" />
 
 ```mermaid
 sequenceDiagram
     autonumber
-    actor S as Siswa
+    actor S as Kamu (siswa)
     participant A as Teman Bibo
     actor BK as Guru BK
-    participant C as Cron Tenggat
+    participant C as Pengecek Tenggat
     actor SG as Satgas PPKSP
 
-    S->>A: Kirim laporan (anonim)
+    S->>A: Cerita (anonim)
     A-->>S: Kode laporan BIBO-7K2Q
     A->>BK: Laporan baru · tenggat 24 jam
     Note over BK: Laporan belum dibuka...
-    C->>A: Periksa tenggat berkala
-    A->>A: Lewat tenggat → status Dieskalasi
+    C->>A: Cek tenggat tiap menit
+    A->>A: Lewat tenggat → Dieskalasi
     A->>SG: Ringkasan kasus (tanpa alamat)
     A-->>S: Status berubah: Dieskalasi
-    Note over A: Semua langkah masuk log audit tambah-saja
+    Note over A: Semua langkah tercatat di log audit
 ```
 
-### Peran dan hak akses
+<details>
+<summary><b>Lihat diagram status lengkap</b></summary>
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> Diterima: Siswa mengirim laporan
+    Diterima --> Dikonfirmasi: BK janji rahasia + Konfirmasi
+    Diterima --> Dieskalasi: Tenggat 24 jam habis
+    Dikonfirmasi --> Ditangani: Penilaian awal, chat, tatap muka
+    Ditangani --> Selesai: Alasan tertulis + korban setuju
+    Selesai --> Ditangani: Korban belum setuju
+    Ditangani --> Dieskalasi: Kasus berat / memburuk
+    Dieskalasi --> [*]: Satgas PPKSP menindaklanjuti
+    Selesai --> [*]
+```
+
+</details>
+
+### Siapa saja yang terlibat?
+
+<img src="docs/assets/roles.svg" alt="Empat peran: Siswa, Guru BK berkacamata, Satgas dengan lencana, dan Admin dengan papan klip" width="100%" />
+
+Setiap orang cuma bisa melihat yang memang jadi haknya. Identitas pelapor anonim **nggak bisa dilihat siapa pun**, termasuk admin.
 
 | Data / aksi | 🧒 Siswa | 👩‍🏫 Guru BK | 🛡️ Satgas | 🗂️ Admin |
 | --- | :---: | :---: | :---: | :---: |
-| Buat laporan | ✅ | ❌ | ❌ | ❌ |
-| Lihat laporan sendiri | ✅ | ❌ | ❌ | ❌ |
-| Lihat laporan dengan nama yang ditujukan kepadanya | ❌ | ✅ setelah setuju kerahasiaan | hanya setelah eskalasi | ❌ |
-| Lihat identitas pelapor anonim | ❌ | ❌ | ❌ | ❌ |
-| Chat konseling | ✅ | ✅ | bila ditugaskan | ❌ |
-| Lihat check-in siswa | milik sendiri | bila siswa mengizinkan | ringkasan kasus eskalasi | ❌ |
-| Ubah status penanganan | ❌ | ✅ | ✅ | ❌ |
-| Lihat log audit | ❌ | laporannya sendiri | kasus yang ditugaskan | semua |
+| Membuat laporan | ✅ | ❌ | ❌ | ❌ |
+| Melihat laporan sendiri | ✅ | ❌ | ❌ | ❌ |
+| Melihat laporan pakai nama yang ditujukan kepadanya | ❌ | ✅ setelah janji rahasia | hanya setelah eskalasi | ❌ |
+| Melihat identitas pelapor anonim | ❌ | ❌ | ❌ | ❌ |
+| Chat konseling | ✅ | ✅ | kalau ditugaskan | ❌ |
+| Melihat check-in siswa | punya sendiri | kalau siswa mengizinkan | ringkasan kasus eskalasi | ❌ |
+| Mengubah status penanganan | ❌ | ✅ | ✅ | ❌ |
+| Melihat log audit | ❌ | laporannya sendiri | kasus yang ditugaskan | semua |
 | Dashboard statistik | ❌ | sekolahnya | ✅ | ✅ |
 
----
+<img src="docs/assets/divider.svg" alt="" width="100%" />
 
-## 🛡️ Privasi dan Keamanan
+## 🛡️ Rahasiamu Aman
 
-Data yang dikelola menyangkut **anak** dan **kondisi mental**, jadi keamanan dan privasi adalah syarat utama, bukan tambahan.
+<img src="docs/assets/privacy.svg" alt="Bibo memeluk perisai berkunci, dikelilingi janji privasi: boleh anonim, tanpa alamat rumah, semua akses tercatat, BK janji jaga rahasia, file disimpan privat, bukan diagnosis" width="100%" />
+
+Yang kamu ceritakan itu berharga dan sensitif. Apalagi yang bercerita masih anak-anak, jadi **keamanan dan privasi adalah syarat utama, bukan tambahan.**
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
 **🔒 Keamanan**
-- Kata sandi di-hash, sesi aman, HTTPS di seluruh halaman
-- Otorisasi diperiksa **di server** untuk setiap permintaan
-- Lampiran di penyimpanan privat, diakses lewat **tautan bertanda tangan berumur pendek**
-- Metadata gambar (EXIF) dihapus saat unggah
-- *Rate limit* pada login, pembuatan laporan, dan pesan
-- **Log audit tambah-saja**: siapa, aksi, objek, waktu
+- Kata sandi di-hash, sesi aman, dan HTTPS di semua halaman
+- Hak akses dicek **di server** setiap kali ada permintaan, bukan cuma disembunyikan di tampilan
+- File bukti disimpan privat dan cuma bisa dibuka lewat **tautan sementara**
+- Info lokasi di foto (EXIF) dihapus otomatis
+- Batas percobaan (*rate limit*) untuk login, laporan, dan pesan
+- **Log audit tambah-saja**: siapa, ngapain, apa, dan kapan
 
 </td>
 <td width="50%" valign="top">
 
-**🧸 Privasi data anak**
-- **Minimisasi data**: tanpa alamat rumah, nomor telepon wajib, atau data orang tua
-- Laporan anonim **tidak menyimpan** hubungan ke identitas pelapor yang bisa dibaca BK atau Satgas
-- Check-in hanya dibagikan ke BK **dengan izin siswa**
-- Data demo memakai **data dummy**
-- Kata “diagnosis” tidak dipakai; check-in disebut “tanda perlu perhatian”
+**🧸 Privasi kamu**
+- **Data seminimal mungkin**: nggak ada alamat rumah, nomor HP wajib, atau data orang tua
+- Laporan anonim **nggak menyimpan** sambungan ke identitasmu yang bisa dibaca BK atau Satgas
+- Check-in cuma dibagikan ke BK **kalau kamu mengizinkan**
+- Data di demo adalah **data dummy**
+- Kami nggak pakai kata “diagnosis”. Check-in disebut **“tanda perlu perhatian”**
 
 </td>
 </tr>
 </table>
 
 > [!WARNING]
-> Penggunaan data nyata di produksi memerlukan kajian hukum (UU PDP, perlindungan anak) dan kerja sama resmi dengan sekolah atau dinas.
+> Untuk dipakai dengan data nyata, Teman Bibo perlu kajian hukum (UU PDP dan perlindungan anak) serta kerja sama resmi dengan sekolah atau dinas.
 
----
+<img src="docs/assets/divider.svg" alt="" width="100%" />
 
-## 🏗️ Arsitektur dan Teknologi
+## 🏗️ Di Balik Layar
 
-Satu aplikasi Next.js dalam satu monorepo menangani tampilan, aturan bisnis, dan login. Data disimpan di PostgreSQL (Supabase), dan cron memicu eskalasi kasus yang terlambat.
+Semuanya ada di **satu aplikasi Next.js dalam satu monorepo**: tampilan, aturan bisnis, dan login. Datanya disimpan di PostgreSQL (Supabase), dan ada “jam alarm” di database yang mengecek tenggat setiap menit.
 
 ```mermaid
 flowchart LR
@@ -449,7 +484,7 @@ flowchart LR
     end
 
     DB[(Supabase PostgreSQL)]
-    ST[(Penyimpanan privat<br/>tautan bertanda tangan)]
+    ST[(Penyimpanan privat<br/>tautan sementara)]
     CRON[⏱️ pg_cron Supabase<br/>cek tenggat tiap menit]
 
     S & BK & SG & AD --> UI
@@ -460,23 +495,24 @@ flowchart LR
     CRON -->|eskalasi kasus lewat tenggat| DB
 ```
 
-**Kenapa pg_cron?** Cron bawaan hosting gratis biasanya tidak bisa berjalan setiap menit, padahal eskalasi harus tepat waktu. Pemeriksaan tenggat dijalankan **di database** setiap menit, dan server **memeriksa ulang** tenggat setiap kali halaman kasus dibuka sebagai cadangan. Proses ini aman dijalankan berulang: kasus yang sama tidak akan dieskalasi dua kali.
+**Kenapa pg_cron?** Cron di hosting gratis biasanya nggak bisa jalan setiap menit, padahal eskalasi harus tepat waktu. Jadi pengecekan tenggat dijalankan **langsung di database** setiap menit, dan server **mengecek ulang** setiap kali halaman kasus dibuka sebagai cadangan. Prosesnya aman diulang, jadi satu kasus nggak akan dieskalasi dua kali.
 
 | Lapisan | Pilihan | Status |
 | --- | --- | :---: |
 | Framework | **Next.js 16** (App Router, Turbopack) + **TypeScript 5** | ✅ dipakai |
 | UI | **React 19**, **Tailwind CSS 4**, CSS kustom, ikon **lucide-react** | ✅ dipakai |
-| Tipografi | **Plus Jakarta Sans** via `next/font` | ✅ dipakai |
+| Huruf | **Plus Jakarta Sans** lewat `next/font` | ✅ dipakai |
 | Animasi scroll | Mesin **scroll-craft** (vanilla JS) + timeline CSS | ✅ dipakai |
-| Ilustrasi & maskot | SVG buatan tangan + filter `feTurbulence` / `feDisplacementMap` | ✅ dipakai |
+| Ilustrasi dan maskot | SVG buatan sendiri + filter `feTurbulence` / `feDisplacementMap` | ✅ dipakai |
 | Login dan peran | **Better Auth** | 🗓️ direncanakan |
 | Database | **Supabase** (PostgreSQL) | 🗓️ direncanakan |
 | Chat | Polling berkala (P0) → Supabase Realtime (P2) | 🗓️ direncanakan |
-| Lampiran | Bucket privat + tautan bertanda tangan | 🗓️ direncanakan |
+| Lampiran | Bucket privat + tautan sementara | 🗓️ direncanakan |
 | Tenggat dan eskalasi | **pg_cron** Supabase + pengecekan saat halaman dibuka | 🗓️ direncanakan |
 | Hosting | Vercel + database terkelola | 🗓️ direncanakan |
 
-### Model data
+<details>
+<summary><b>Lihat model data</b></summary>
 
 ```mermaid
 erDiagram
@@ -511,36 +547,40 @@ erDiagram
 
 Skema lengkap (Prisma) ada di [PRD bagian 8](<PRD — Aplikasi Perlindungan Korban Perundungan Sekolah (Techcomfest 2027).md>).
 
+</details>
+
 ---
 
 ## 🎨 Sistem Desain
 
 ### Arah visual
 
-**Buku cerita bergambar di langit senja.** Ilustrasi flat dengan bentuk seperti digunting tangan: warna solid, mata bulat, garis halus putih untuk detail, tepi sedikit bergelombang (filter `#tb-rough`), dan tekstur kertas tipis di seluruh halaman. Halaman berjalan **senja → malam berbintang → menjelang fajar → senja api unggun**, dan setiap section dimulai tepat di warna akhir section sebelumnya.
+**Buku cerita bergambar di langit senja.** Ilustrasinya flat, seperti kertas yang digunting tangan: warna solid, mata bulat, garis tipis putih untuk detail, tepi yang sedikit bergelombang (filter `#tb-rough`), dan tekstur kertas tipis di seluruh halaman. Halamannya berjalan dari **senja → malam berbintang → menjelang fajar → hangatnya api unggun**, dan setiap bagian dimulai persis di warna akhir bagian sebelumnya.
+
+Kenapa begini? Karena yang membuka halaman ini mungkin sedang terluka. Kami ingin rasanya seperti **dibacakan cerita sebelum tidur**: tenang, hangat, dan nggak mengintimidasi.
 
 ### Palet warna
 
 <img src="docs/assets/palette.svg" alt="Palet warna Teman Bibo" width="100%" />
 
-- **Satu aksen:** tangerine `#ff8a4c` untuk semua aksi utama.
-- **Merah hanya untuk mendesak:** `#c8243a` muncul semata-mata saat eskalasi.
-- **Kartu kertas** `#fffaf5` di atas langit malam supaya konten tetap mudah dibaca.
-- **Satu keluarga huruf:** Plus Jakarta Sans, berat 500–800.
+- **Satu warna aksen:** oranye `#ff8a4c` untuk semua aksi utama.
+- **Merah cuma untuk yang mendesak:** `#c8243a` hanya muncul saat eskalasi.
+- **Kartu kertas** `#fffaf5` di atas langit malam supaya isinya tetap enak dibaca.
+- **Satu keluarga huruf:** Plus Jakarta Sans, ketebalan 500–800.
 
 ### Tombol tactile
 
-Setiap elemen yang bisa ditekan punya **“ledge”**, yaitu bayangan solid di bawahnya dalam warna yang lebih gelap, sehingga terasa seperti tombol fisik. Tombol sedikit terangkat saat di-hover dan turun saat ditekan. Semua kelasnya ada di [`app/globals.css`](app/globals.css).
+Setiap tombol punya **“pijakan”**, yaitu bayangan solid di bawahnya, jadi terasa seperti tombol sungguhan. Saat di-hover tombolnya naik sedikit, dan saat ditekan dia turun. Semua kelasnya ada di [`app/globals.css`](app/globals.css).
 
-| Kelas | Kegunaan |
+| Kelas | Dipakai untuk |
 | --- | --- |
-| `.btn` | Aksi utama (tangerine) |
+| `.btn` | Aksi utama (oranye) |
 | `.btn--secondary` | Aksi kedua di atas kartu terang |
 | `.btn--dark` | Aksi kedua di atas latar malam |
-| `.btn--danger` | Aksi berbahaya / mendesak |
+| `.btn--danger` | Aksi mendesak |
 | `.btn--sm` · `.btn--icon` · `.btn--block` | Variasi ukuran |
 | `.chip` | Pilihan berbentuk pil (`aria-pressed`) |
-| `.segmented` | Kontrol segmen, misalnya **Dengan nama / Anonim** |
+| `.segmented` | Pilihan bersebelahan, misalnya **Dengan nama / Anonim** |
 
 ```html
 <a class="btn" href="/lapor">Cerita ke Bibo</a>
@@ -549,26 +589,26 @@ Setiap elemen yang bisa ditekan punya **“ledge”**, yaitu bayangan solid di b
 
 ### Koreografi scroll
 
-Landing page memakai tujuh **act** dari mesin scroll-craft. Atribut `data-sc-*` mendeklarasikan perilaku, dan mesin menulis progres `--sc-p` (0–1) yang dibaca timeline CSS.
+Landing page terdiri dari tujuh **babak** dari mesin scroll-craft. Atribut `data-sc-*` menentukan perilakunya, lalu mesin menulis progres `--sc-p` (0–1) yang dibaca timeline CSS.
 
-| # | Section | Act | Gerakan khas |
+| # | Bagian | Babak | Gerakan khas |
 | :---: | --- | --- | --- |
-| 1 | `#beranda` Hero | `pin` (2,6 layar) | Dolly kamera parallax 6 lapis, judul terbelah, surat → pesawat kertas, kamera mendongak ke langit |
+| 1 | `#beranda` Hero | `pin` (2,6 layar) | Parallax 6 lapis, judul terbelah, surat jadi pesawat kertas, kamera mendongak ke langit |
 | 2 | `#diam` Diam | `flow` | Teks masuk bertahap |
-| 3 | `#lapor` Diterima | `flow` + `reveal` | Kartu identitas terbuka, nama → kode huruf demi huruf |
-| 4 | `#ditangani` Ditangani | `pan` (2,8 layar) | Rel kartu bergeser horizontal |
-| 5 | `#tenggat` **Puncak** | `pin` (3,6 layar) | Jam 24 jam menghitung mundur → tiket melompat ke Satgas + cap merah |
-| 6 | `#dijaga` Terjaga | `flow` | Kartu malam bertahap |
-| 7 | `#mulai` Mulai | `flow` + `reveal` | Tiket kosong di tangan pembaca, api unggun |
+| 3 | `#lapor` Diterima | `flow` + `reveal` | Kartu identitas terbuka, nama berganti jadi kode huruf demi huruf |
+| 4 | `#ditangani` Ditangani | `pan` (2,8 layar) | Kartu-kartu bergeser ke samping |
+| 5 | `#tenggat` **Puncak** | `pin` (3,6 layar) | Jam 24 jam menghitung mundur, tiket melompat ke Satgas, cap merah |
+| 6 | `#dijaga` Terjaga | `flow` | Kartu malam muncul bertahap |
+| 7 | `#mulai` Mulai | `flow` + `reveal` | Tiket kosong untukmu, api unggun |
 
-### Aksesibilitas
+### Ramah untuk semua
 
-- ♿ **`prefers-reduced-motion`**: semua gerakan dimatikan; yang tersisa hanya fade yang membawa makna. Animasi gajah dan pesawat kertas juga mati.
+- ♿ **Mode `prefers-reduced-motion`:** semua gerakan dimatikan, yang tersisa cuma transisi pudar yang membawa makna. Gerakan gajah dan pesawat kertas juga ikut berhenti.
 - 🔠 Kontras teks yang berganti saat scroll diuji **≥ 4,5:1** di desktop dan HP.
-- ⌨️ *Skip link* “Langsung ke isi”, fokus terlihat jelas, dan tombol yang memudar tidak bisa difokus (`visibility: hidden`).
-- 🔊 Pergantian nama → kode diumumkan lewat `aria-live`; ilustrasi dekoratif diberi `aria-hidden`.
-- 👆 Target sentuh minimal 44px, layout mobile disusun ulang, `svh` untuk tinggi layar HP.
-- 🪶 Tanpa gambar raster di halaman: seluruh ilustrasi adalah SVG inline.
+- ⌨️ Ada tautan “Langsung ke isi”, fokus keyboard terlihat jelas, dan tombol yang sedang memudar nggak bisa terfokus.
+- 🔊 Pergantian nama ke kode diumumkan ke pembaca layar (`aria-live`), dan ilustrasi dekoratif disembunyikan (`aria-hidden`).
+- 👆 Area sentuh minimal 44px, dan layout HP disusun ulang memakai `svh`.
+- 🪶 Halaman nggak memakai gambar raster: semua ilustrasinya SVG.
 
 ---
 
@@ -579,14 +619,14 @@ teman-bibo/
 ├── app/
 │   ├── globals.css          # token warna + sistem tombol tactile
 │   ├── icon.svg             # favicon kepala Bibo
-│   ├── layout.tsx           # font Plus Jakarta Sans, metadata, lang="id"
-│   └── page.tsx             # landing page: 7 act scroll
+│   ├── layout.tsx           # huruf Plus Jakarta Sans, metadata, lang="id"
+│   └── page.tsx             # landing page: 7 babak scroll
 ├── components/
 │   ├── brand/
 │   │   └── bibo.tsx         # maskot Bibo: pose stand / sit / tell / listen + BiboMark
 │   └── landing/
-│       ├── bibo-life.tsx    # mata mengikuti mouse, mood senang, gestur acak
-│       ├── hero-cinema.tsx  # vektor judul terbelah, kemiringan pointer, warna navbar
+│       ├── bibo-life.tsx    # mata mengikuti mouse, ekspresi senang, gestur acak
+│       ├── hero-cinema.tsx  # judul terbelah, kemiringan pointer, warna navbar
 │       ├── hero-planes.tsx  # lapisan ilustrasi: langit, gunung, bukit, tanah, teman-teman
 │       ├── identity-toggle.tsx  # kartu “Dengan nama / Anonim”
 │       ├── peak-clock.tsx   # jam tenggat + fase eskalasi
@@ -596,7 +636,7 @@ teman-bibo/
 ├── public/scrollcraft/      # mesin scroll-craft (vanilla JS)
 ├── scrollcraft/builds/      # brief desain dan riwayat revisi landing
 ├── docs/
-│   ├── assets/              # banner, maskot animasi, palet (SVG)
+│   ├── assets/              # banner, maskot, peta perjalanan, peran, privasi (SVG)
 │   └── screenshots/         # cuplikan untuk README
 └── PRD — Aplikasi Perlindungan Korban Perundungan Sekolah (Techcomfest 2027).md
 ```
@@ -605,12 +645,12 @@ teman-bibo/
 
 ## 🚀 Menjalankan Secara Lokal
 
-### Prasyarat
+### Yang perlu disiapkan
 
 - **Node.js** 20 atau lebih baru
 - **npm** (sudah termasuk di Node.js)
 
-### Langkah
+### Langkahnya
 
 ```bash
 # 1. clone repositori
@@ -624,11 +664,11 @@ npm install
 npm run dev
 ```
 
-Buka **http://localhost:3000** di browser.
+Lalu buka **http://localhost:3000** di browser, dan Bibo sudah menunggumu. 🐘
 
-### Skrip yang tersedia
+### Perintah yang tersedia
 
-| Perintah | Fungsi |
+| Perintah | Fungsinya |
 | --- | --- |
 | `npm run dev` | Server pengembangan dengan hot reload (Turbopack) |
 | `npm run build` | Build produksi |
@@ -638,7 +678,7 @@ Buka **http://localhost:3000** di browser.
 
 ### Variabel lingkungan (tahap berikutnya)
 
-Landing page belum membutuhkan variabel lingkungan. Saat backend dibangun, buat file `.env.local` (sudah di-ignore oleh git):
+Landing page belum butuh variabel lingkungan. Nanti, saat backend dibangun, buat file `.env.local` (sudah di-ignore git):
 
 ```bash
 # Supabase
@@ -652,7 +692,7 @@ BETTER_AUTH_SECRET="..."             # string acak panjang
 BETTER_AUTH_URL="http://localhost:3000"
 
 # Mode demo untuk juri
-DEMO_MODE="true"                     # tampilkan tombol masuk per peran + majukan waktu
+DEMO_MODE="true"                     # tombol masuk per peran + majukan waktu
 ```
 
 > [!CAUTION]
@@ -673,54 +713,54 @@ DEMO_MODE="true"                     # tampilkan tombol masuk per peran + majuka
 
 ### Rencana pengerjaan
 
-Prinsip: **deploy sejak awal**, fitur P0 dulu, dan **submit sehari sebelum batas waktu**.
+Prinsip kami: **deploy sejak awal**, fitur P0 duluan, dan **submit sehari sebelum batas waktu**.
 
 | Tanggal | Target | Status |
 | --- | --- | :---: |
-| s.d. 2 Des | PRD, identitas visual, landing page sinematik, maskot interaktif, README | ✅ |
-| 2–3 Des | Deploy landing ke hosting, Supabase, skema database, Better Auth dengan 4 peran, seed data dummy | ⏳ |
-| 4–7 Des | `/lapor` (anonim / dengan nama, pilih BK, kode laporan), `/pantau` lewat kode, chat konseling | 🗓️ |
-| 8–10 Des | Dashboard BK: antrean dengan hitung mundur, kesepakatan kerahasiaan, konfirmasi, tindakan, penutupan kasus, log audit | 🗓️ |
+| s.d. 2 Des | PRD, identitas visual, landing page, maskot interaktif, README | ✅ |
+| 2–3 Des | Deploy landing, Supabase, skema database, Better Auth dengan 4 peran, data dummy | ⏳ |
+| 4–7 Des | `/lapor` (anonim / pakai nama, pilih BK, kode laporan), `/pantau` lewat kode, chat konseling | 🗓️ |
+| 8–10 Des | Dashboard BK: antrean dengan hitung mundur, janji kerahasiaan, konfirmasi, tindakan, penutupan kasus, log audit | 🗓️ |
 | 11–12 Des | Eskalasi otomatis (pg_cron), panel Satgas, verifikasi admin, **Mode Demo + majukan waktu** | 🗓️ |
-| 13 Des | `/statistik` dashboard publik anonim, check-in + banner kasus mendesak | 🗓️ |
-| 14–15 Des | Bug bash, uji end-to-end Playwright, Lighthouse mobile ≥ 90, uji di HP asli | 🗓️ |
-| 16–17 Des | Rekam dan edit video demo, finalisasi README, **submit** | 🗓️ |
+| 13 Des | `/statistik` publik, check-in + banner kasus mendesak | 🗓️ |
+| 14–15 Des | Berburu bug, uji end-to-end Playwright, Lighthouse mobile ≥ 90, uji di HP asli | 🗓️ |
+| 16–17 Des | Rekam dan edit video demo, rapikan README, **submit** | 🗓️ |
 | 18 Des | Cadangan | 🗓️ |
 
-### Checklist kriteria penerimaan
+### Checklist
 
 - [x] PRD dan prinsip desain
-- [x] Identitas visual: maskot Bibo, palet, tipografi, tombol tactile
-- [x] **Landing page** sinematik 7 act, responsif, ramah reduced-motion
+- [x] Identitas visual: maskot Bibo, palet, huruf, tombol tactile
+- [x] **Landing page** 7 babak, responsif, ramah reduced-motion
 - [x] Maskot interaktif (mata mengikuti mouse, ekspresi, gestur)
 - [ ] Aplikasi ter-hosting dan bisa diakses publik
-- [ ] Siswa membuat laporan anonim, menerima kode, dan memantau status tanpa login identitas
-- [ ] BK tidak bisa membuka laporan dengan nama sebelum menyetujui kesepakatan kerahasiaan
-- [ ] Setiap pembukaan laporan dan lampiran tercatat di log audit yang tidak bisa dihapus
-- [ ] BK tidak bisa menutup kasus tanpa alasan; status Selesai butuh konfirmasi korban
-- [ ] Kasus lewat tenggat otomatis menjadi *Dieskalasi* dan muncul di panel Satgas
+- [ ] Siswa bisa lapor anonim, dapat kode, dan memantau status tanpa login identitas
+- [ ] BK nggak bisa membuka laporan pakai nama sebelum janji kerahasiaan
+- [ ] Setiap pembukaan laporan dan lampiran tercatat di log yang nggak bisa dihapus
+- [ ] BK nggak bisa menutup kasus tanpa alasan; Selesai butuh persetujuan korban
+- [ ] Kasus lewat tenggat otomatis jadi *Dieskalasi* dan muncul di panel Satgas
 - [ ] Check-in mendesak memunculkan banner prioritas di halaman BK
-- [ ] Dashboard statistik menampilkan angka agregat tanpa identitas
+- [ ] Statistik menampilkan angka gabungan tanpa identitas
 - [ ] Mode Demo: masuk per peran dan majukan waktu
-- [ ] Alur inti berjalan lancar di HP tanpa error fatal
+- [ ] Semua alur inti lancar di HP tanpa error fatal
 - [ ] Video demo (Google Drive, akses viewer) dan semua tautan dikirim lewat website Techcomfest
 
 ---
 
 ## 🎬 Skenario Video Demo
 
-Video wajib **menjelaskan alur dan fitur utama aplikasi** secara jelas, runtut, dan informatif. Target durasi 3–4 menit, direkam langsung dari aplikasi yang sudah di-hosting:
+Video harus **menjelaskan alur dan fitur utama** dengan jelas, runtut, dan informatif. Targetnya 3–4 menit, direkam langsung dari aplikasi yang sudah di-hosting:
 
 | # | Adegan | Durasi |
 | :---: | --- | :---: |
-| 1 | Masalah: korban takut melapor, laporan sering tidak ditindaklanjuti | 15 dtk |
-| 2 | Siswa membuat laporan anonim, menerima kode laporan | 30 dtk |
-| 3 | Siswa membuat laporan dengan nama dan memilih BK; BK menyetujui kesepakatan kerahasiaan | 30 dtk |
-| 4 | BK mengonfirmasi, berkonsultasi lewat chat, mengirim lampiran | 45 dtk |
-| 5 | Check-in status mendesak: banner prioritas muncul di halaman BK | 30 dtk |
+| 1 | Masalahnya: korban takut cerita, laporan sering nggak ditindaklanjuti | 15 dtk |
+| 2 | Siswa membuat laporan anonim dan menerima kode laporan | 30 dtk |
+| 3 | Siswa membuat laporan pakai nama dan memilih BK; BK menyetujui janji kerahasiaan | 30 dtk |
+| 4 | BK mengonfirmasi, ngobrol lewat chat, dan mengirim lampiran | 45 dtk |
+| 5 | Check-in mendesak: banner prioritas muncul di halaman BK | 30 dtk |
 | 6 | Kasus lain terlambat: eskalasi otomatis ke Satgas | 45 dtk |
-| 7 | Log audit dan dashboard statistik anonim | 30 dtk |
-| 8 | Penutup: dampak dan rencana pengembangan | 15 dtk |
+| 7 | Log audit dan statistik publik anonim | 30 dtk |
+| 8 | Penutup: dampak dan rencana ke depan | 15 dtk |
 
 ---
 
@@ -730,22 +770,22 @@ Pemetaan ke kriteria resmi **Babak Penyisihan**:
 
 | Kriteria | Bobot | Indikator penilaian | Bukti di Teman Bibo |
 | --- | :---: | --- | --- |
-| **Kesesuaian Tema & Solusi** | 25% | Kejelasan relevansi dengan salah satu sub-tema | Sub-Tema 1: transparansi (statistik publik), akuntabilitas (log audit, kesepakatan kerahasiaan), efisiensi (tenggat + eskalasi otomatis). Lihat [Tema dan sub-tema](#tema-dan-sub-tema). |
-| | | Kejelasan masalah dan dampak solusi | Masalah berbasis rujukan (P2G, studi Budi Luhur) dan [dampak terukur](#dampak-yang-ditawarkan) untuk lima kelompok pengguna |
-| **Fungsionalitas & Kinerja Web** | 30% | Akses lancar lewat tautan hosting | Deploy sejak awal pengerjaan; [Mode Demo](#-coba-sebagai-juri) supaya juri bisa menguji tanpa mendaftar |
-| | | Fitur utama berfungsi tanpa bug/error fatal | Uji end-to-end Playwright untuk alur lapor → BK → eskalasi → pantau; halaman error dan state kosong yang ramah |
-| | | Kecepatan pemuatan dan responsivitas | Ilustrasi 100% SVG inline tanpa gambar raster, font dioptimalkan `next/font`, layout mobile disusun ulang, target Lighthouse mobile ≥ 90 |
-| **Desain UI/UX & Estetika Visual** | 25% | Kemudahan navigasi dan kenyamanan antarmuka | Satu aksi utama per layar, bahasa yang tidak menghakimi, tombol bantuan darurat selalu terlihat |
+| **Kesesuaian Tema & Solusi** | 25% | Kejelasan relevansi dengan salah satu sub-tema | Sub-Tema 1: transparansi (statistik publik), akuntabilitas (log audit, janji kerahasiaan), efisiensi (tenggat + eskalasi otomatis). Lihat [Tema dan sub-tema](#tema-dan-sub-tema). |
+| | | Kejelasan masalah dan dampak solusi | Masalah berbasis rujukan (P2G, studi Universitas Budi Luhur) dan [dampak terukur](#dampak-yang-ingin-kami-wujudkan) untuk lima kelompok |
+| **Fungsionalitas & Kinerja Web** | 30% | Akses lancar lewat tautan hosting | Deploy sejak awal, ditambah [Mode Demo](#-coba-sebagai-juri) supaya juri bisa mencoba tanpa mendaftar |
+| | | Fitur utama berfungsi tanpa bug/error fatal | Uji end-to-end Playwright untuk alur lapor → BK → eskalasi → pantau, plus halaman error dan keadaan kosong yang ramah |
+| | | Kecepatan pemuatan dan responsivitas | Ilustrasi 100% SVG tanpa gambar raster, huruf dioptimalkan `next/font`, layout HP disusun ulang, target Lighthouse mobile ≥ 90 |
+| **Desain UI/UX & Estetika Visual** | 25% | Kemudahan navigasi dan kenyamanan antarmuka | Satu aksi utama per layar, bahasa yang nggak menghakimi, tombol bantuan darurat selalu terlihat |
 | | | Konsistensi tata letak, warna, tipografi (*Best Visual*) | [Sistem desain](#-sistem-desain): satu palet senja, satu aksen, satu keluarga huruf, tombol tactile, maskot orisinal yang hidup |
 | **Kelengkapan & Kualitas Video Demo** | 20% | Video jelas, runtut, informatif | [Skenario 8 adegan](#-skenario-video-demo) mengikuti alur status laporan |
-| | | Konsep produk mudah dipahami | Satu kalimat inti: *laporanmu sampai, dan ditindaklanjuti*, ditunjukkan langsung lewat eskalasi otomatis |
+| | | Konsep produk mudah dipahami | Satu kalimat inti, *ceritamu sampai, dan ditindaklanjuti*, dibuktikan langsung lewat eskalasi otomatis |
 
 ### Metrik keberhasilan
 
 | Metrik | Target |
 | --- | --- |
 | Waktu konfirmasi BK | ≤ 24 jam |
-| Kasus lewat tenggat yang tereskalasi otomatis | 100% |
+| Kasus lewat tenggat yang naik otomatis | 100% |
 | Akses laporan yang tercatat di log | 100% |
 | Kasus mendesak di urutan teratas antrean BK | 100% |
 | Bug fatal pada alur inti | 0 |
@@ -756,23 +796,23 @@ Pemetaan ke kriteria resmi **Babak Penyisihan**:
 
 | Ketentuan | Pemenuhan |
 | --- | --- |
-| **Orisinalitas** | Karya orisinal tim, belum pernah dipublikasikan atau diikutsertakan di perlombaan lain |
+| **Orisinalitas** | Karya orisinal tim, belum pernah dipublikasikan atau diikutkan di perlombaan lain |
 | **Kesesuaian tema** | Sub-Tema 1: Smart Governance & Public Service (SDG 16) |
 | **Teknologi** | Next.js, React, dan Tailwind CSS. **Tanpa website builder** (Wix, WordPress, dan sejenisnya) |
-| **Tanpa template** | Seluruh antarmuka, ilustrasi, dan maskot dirancang dan ditulis sendiri. scroll-craft dipakai sebagai mesin animasi scroll (pustaka JavaScript), bukan template tampilan |
+| **Tanpa template** | Semua antarmuka, ilustrasi, dan maskot dirancang dan ditulis sendiri. scroll-craft dipakai sebagai mesin animasi scroll (pustaka JavaScript), bukan template tampilan |
 | **Aset** | Maskot Bibo, ilustrasi, ikon aplikasi, dan banner dibuat sendiri dalam SVG. Ikon antarmuka dari Lucide (lisensi ISC) dan huruf Plus Jakarta Sans (SIL Open Font License) |
-| **Konten** | Tanpa unsur SARA, pornografi, atau promosi. Tidak ada merek dagang pihak lain di dalam aplikasi |
-| **Hukum** | Tidak menyimpan alamat rumah, tidak memublikasikan identitas anak, tidak ada posting otomatis ke media sosial. Data demo adalah data dummy |
+| **Konten** | Tanpa unsur SARA, pornografi, atau promosi. Nggak ada merek dagang pihak lain di dalam aplikasi |
+| **Hukum** | Nggak menyimpan alamat rumah, nggak memublikasikan identitas anak, dan nggak ada posting otomatis ke media sosial. Data demo adalah data dummy |
 | **Monorepo** | Antarmuka dan server ada dalam satu aplikasi Next.js di satu repositori |
 
 ---
 
 ## 🤖 Penggunaan AI dan Tanggung Jawab
 
-Sesuai ketentuan lomba, AI boleh digunakan dalam pembuatan web application. Tim Teman Bibo:
+Sesuai ketentuan lomba, AI boleh dipakai dalam pembuatan web application. Tim Teman Bibo:
 
-- menggunakan asisten AI sebagai **alat bantu** penulisan kode dan dokumentasi, sementara keputusan produk, desain, dan arah visual ditentukan tim;
-- **bertanggung jawab penuh atas keamanan data pengguna**: otorisasi di server, minimisasi data anak, log audit, dan penyimpanan privat;
+- memakai asisten AI sebagai **alat bantu** menulis kode dan dokumentasi, sementara keputusan produk, desain, dan arah visual ditentukan tim;
+- **bertanggung jawab penuh atas keamanan data pengguna**: pengecekan hak akses di server, data anak seminimal mungkin, log audit, dan penyimpanan privat;
 - **memahami dan mampu menjelaskan** setiap bagian kode, serta siap menunjukkan dan mempertanggungjawabkan kode sumber saat verifikasi dan presentasi final.
 
 ---
@@ -791,12 +831,14 @@ Sesuai ketentuan lomba, AI boleh digunakan dalam pembuatan web application. Tim 
 - Dibuat oleh **[Muhammad Hadist Rifannan](https://github.com/MuhammadHadistRifannan)** untuk **Techcomfest 2027**.
 - Mesin animasi scroll: **[scroll-craft](https://github.com/nateherkai/scroll-craft)**.
 - Ikon: **[Lucide](https://lucide.dev)**. Huruf: **[Plus Jakarta Sans](https://fonts.google.com/specimen/Plus+Jakarta+Sans)**.
-- Maskot Bibo dan seluruh ilustrasi adalah karya orisinal proyek ini.
+- Maskot Bibo dan semua ilustrasi adalah karya orisinal proyek ini.
+
+<br />
+
+<img src="docs/assets/campfire.svg" alt="Bibo dan teman-teman berkumpul di api unggun senja: Kamu nggak sendirian" width="100%" />
 
 <div align="center">
 <br />
-<img src="docs/assets/bibo.svg" alt="" width="120" />
-<br />
-<b>Kamu nggak sendirian.</b><br />
-<sub>Kalau kamu atau temanmu sedang dalam bahaya, hubungi <b>SAPA 129</b> atau <b>112</b> sekarang.</sub>
+<b>Kalau kamu sedang membaca ini dan merasa sendirian: kamu nggak sendirian. 💜</b><br />
+<sub>Cerita ke orang yang kamu percaya, atau hubungi <b>SAPA 129</b> · WhatsApp <b>08111-129-129</b> · <b>112</b>. Kamu layak dibantu.</sub>
 </div>
