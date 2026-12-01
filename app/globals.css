@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/* Teman Bibo brand tokens, shared by the whole app.
+   One family (Plus Jakarta Sans), one accent (tangerine),
+   red reserved for urgent / escalated status only. */
+:root {
+  --tb-ink: #17302e;
+  --tb-ink-soft: #46605c;
+  --tb-peach: #ffe6d5;
+  --tb-mint: #e2f2ea;
+  --tb-butter: #fff0c4;
+  --tb-sky: #dcebf8;
+  --tb-night: #173b38;
+  --tb-paper: #fffaf5;
+  --tb-accent: #ff8a4c;
+  --tb-accent-ink: #22140c;
+  --tb-urgent: #c8243a;
+  --tb-bibo: #ffc94a;
+}
+
+@theme inline {
+  --color-ink: var(--tb-ink);
+  --color-ink-soft: var(--tb-ink-soft);
+  --color-peach: var(--tb-peach);
+  --color-mint: var(--tb-mint);
+  --color-butter: var(--tb-butter);
+  --color-sky: var(--tb-sky);
+  --color-night: var(--tb-night);
+  --color-paper: var(--tb-paper);
+  --color-accent: var(--tb-accent);
+  --color-accent-ink: var(--tb-accent-ink);
+  --color-urgent: var(--tb-urgent);
+  --color-bibo: var(--tb-bibo);
+  --font-sans: var(--font-jakarta), system-ui, sans-serif;
+}
+
+body {
+  background: var(--tb-paper);
+  color: var(--tb-ink);
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+}
+
+/* ==========================================================================
+   Teman Bibo design system: tactile controls.
+   Every pressable thing has a thick bottom "ledge" (a solid offset shadow in a
+   darker tone of its own colour) plus a soft drop shadow, so it reads like a
+   physical key. Hover lifts it 1px, press sinks it onto the ledge.
+   Variants: primary (tangerine), secondary (paper, for light surfaces),
+   dark (night surface, for the dusk/night backgrounds), danger.
+   Sizes: default 52px, --sm 42px, --icon square. Chips are pills.
+   ========================================================================== */
+:root {
+  --tb-ledge: 4px;
+  --tb-ease: cubic-bezier(0.23, 1, 0.32, 1);
+  --tb-night-surface: #33265a;
+  --tb-night-ledge: #1a1233;
+}
+
+.btn {
+  --btn-bg: var(--tb-accent);
+  --btn-ink: var(--tb-accent-ink);
+  --btn-ledge: #d4612a;
+  --btn-edge: rgb(255 255 255 / 0.45);
+  --btn-glow: rgb(140 50 10 / 0.28);
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+  min-height: 52px; padding: 0 1.5rem;
+  border-radius: 16px;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  font-family: inherit; font-weight: 800; font-size: 1.02rem; line-height: 1;
+  white-space: nowrap; text-decoration: none; cursor: pointer;
+  border: 0;
+  box-shadow:
+    inset 0 1px 0 var(--btn-edge),
+    0 var(--tb-ledge) 0 var(--btn-ledge),
+    0 calc(var(--tb-ledge) + 6px) 14px -4px var(--btn-glow);
+  transition: transform 120ms var(--tb-ease), box-shadow 120ms var(--tb-ease), background-color 160ms var(--tb-ease), filter 160ms var(--tb-ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn:active {
+  transform: translateY(calc(var(--tb-ledge) - 1px));
+  box-shadow:
+    inset 0 1px 0 var(--btn-edge),
+    0 1px 0 var(--btn-ledge),
+    0 3px 6px -2px var(--btn-glow);
+}
+.btn:focus-visible { outline: 3px solid #ffd27a; outline-offset: 3px; }
+.btn:disabled, .btn[aria-disabled="true"] { filter: grayscale(0.6); opacity: 0.6; cursor: not-allowed; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+  .btn:hover:active { transform: translateY(calc(var(--tb-ledge) - 1px)); }
+}
+
+.btn--secondary {
+  --btn-bg: #fffaf5;
+  --btn-ink: var(--tb-ink);
+  --btn-ledge: #d9cfe3;
+  --btn-edge: #ffffff;
+  --btn-glow: rgb(40 20 70 / 0.18);
+  outline: 1px solid #e9e1f0; outline-offset: -1px;
+}
+.btn--dark {
+  --btn-bg: var(--tb-night-surface);
+  --btn-ink: #fff7ee;
+  --btn-ledge: var(--tb-night-ledge);
+  --btn-edge: rgb(255 255 255 / 0.14);
+  --btn-glow: rgb(0 0 0 / 0.35);
+}
+.btn--danger {
+  --btn-bg: var(--tb-urgent);
+  --btn-ink: #ffffff;
+  --btn-ledge: #8f1627;
+}
+.btn--sm { min-height: 42px; padding: 0 1.05rem; font-size: 0.94rem; border-radius: 13px; --tb-ledge: 3px; }
+.btn--icon { padding: 0; width: 48px; min-height: 48px; border-radius: 14px; }
+.btn--block { width: 100%; }
+
+/* chips: selectable pills */
+.chip {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  min-height: 40px; padding: 0 1rem; border-radius: 999px;
+  background: #fffaf5; color: var(--tb-ink);
+  font-weight: 700; font-size: 0.95rem; cursor: pointer; border: 0;
+  box-shadow: inset 0 0 0 1px #e3daec, 0 3px 0 #d9cfe3;
+  transition: transform 120ms var(--tb-ease), box-shadow 120ms var(--tb-ease), background-color 160ms var(--tb-ease);
+}
+.chip:active { transform: translateY(2px); box-shadow: inset 0 0 0 1px #e3daec, 0 1px 0 #d9cfe3; }
+.chip[aria-pressed="true"], .chip[aria-checked="true"] {
+  background: var(--tb-accent); color: var(--tb-accent-ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 3px 0 #d4612a;
+}
+.chip:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
+
+/* segmented control: a sunken track holding tactile keys */
+.segmented {
+  display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px;
+  padding: 6px; border-radius: 18px;
+  background: var(--tb-night-ledge);
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.45), 0 1px 0 rgb(255 255 255 / 0.08);
+}
+.segmented > button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+  min-height: 44px; padding: 0 1.1rem; border-radius: 13px; border: 0;
+  background: transparent; color: #cdc3e4;
+  font: inherit; font-weight: 700; white-space: nowrap; cursor: pointer;
+  transition: background-color 160ms var(--tb-ease), color 160ms var(--tb-ease), box-shadow 160ms var(--tb-ease), transform 120ms var(--tb-ease);
+}
+.segmented > button[aria-pressed="true"] {
+  background: var(--tb-accent); color: var(--tb-accent-ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 3px 0 #d4612a;
+}
+.segmented > button:active { transform: translateY(2px); }
+.segmented > button:focus-visible { outline: 3px solid #ffd27a; outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .segmented > button[aria-pressed="false"]:hover { color: #fff7ee; background: rgb(255 255 255 / 0.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .chip, .segmented > button { transition: none; }
+  .btn:active, .chip:active, .segmented > button:active { transform: none; }
+}

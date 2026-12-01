@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1292 144" width="1292" height="144"><rect width="1292" height="144" rx="20" fill="#1f1638"/><g transform="translate(16 16)"><rect width="128" height="112" rx="18" fill="#3d2970" stroke="#00000014"/>
+<rect y="104" width="128" height="8" rx="4" fill="#00000022"/>
+<text x="12" y="30" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif" font-weight="800" font-size="14" fill="#fff7ee">Langit senja</text>
+<text x="12" y="92" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#fff7ee" opacity="0.85">#3d2970</text></g><g transform="translate(156 16)"><rect width="128" height="112" rx="18" fill="#b8568c" stroke="#00000014"/>
+<rect y="104" width="128" height="8" rx="4" fill="#00000022"/>
+<text x="12" y="30" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif" font-weight="800" font-size="14" fill="#fff7ee">Cakrawala</text>
+<text x="12" y="92" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#fff7ee" opacity="0.85">#b8568c</text></g><g transform="translate(296 16)"><rect width="128" height="112" rx="18" fill="#ef8169" stroke="#00000014"/>
+<rect y="104" width="128" height="8" rx="4" fill="#00000022"/>
+<text x="12" y="30" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif" font-weight="800" font-size="14" fill="#22140c">Sinar sore</text>
+<text x="12" y="92" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#22140c" opacity="0.85">#ef8169</text></g><g transform="translate(436 16)"><rect width="128" height="112" rx="18" fill="#241a40" stroke="#00000014"/>
+<rect y="104" width="128" height="8" rx="4" fill="#00000022"/>
+<text x="12" y="30" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif" font-weight="800" font-size="14" fill="#fff7ee">Malam</text>
+<text x="12" y="92" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#fff7ee" opacity="0.85">#241a40</text></g><g transform="translate(576 16)"><rect width="128" height="112" rx="18" fill="#33265a" stroke="#00000014"/>
+<rect y="104" width="128" height="8" rx="4" fill="#00000022"/>
+<text x="12" y="30" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif" font-weight="800" font-size="14" fill="#fff7ee">Permukaan malam</text>
+<text x="12" y="92" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#fff7ee" opacity="0.85">#33265a</text></g><g transform="translate(716 16)"><rect width="128" height="112" rx="18" fill="#fffaf5" stroke="#00000014"/>
+<rect y="104" width="128" height="8" rx="4" fill="#00000022"/>
+<text x="12" y="30" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif" font-weight="800" font-size="14" fill="#17302e">Kertas</text>
+<text x="12" y="92" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#17302e" opacity="0.85">#fffaf5</text></g><g transform="translate(856 16)"><rect width="128" height="112" rx="18" fill="#ff8a4c" stroke="#00000014"/>
+<rect y="104" width="128" height="8" rx="4" fill="#00000022"/>
+<text x="12" y="30" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif" font-weight="800" font-size="14" fill="#22140c">Aksen tangerine</text>
+<text x="12" y="92" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#22140c" opacity="0.85">#ff8a4c</text></g><g transform="translate(996 16)"><rect width="128" height="112" rx="18" fill="#cfc7ee" stroke="#00000014"/>
+<rect y="104" width="128" height="8" rx="4" fill="#00000022"/>
+<text x="12" y="30" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif" font-weight="800" font-size="14" fill="#1d1738">Bibo</text>
+<text x="12" y="92" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#1d1738" opacity="0.85">#cfc7ee</text></g><g transform="translate(1136 16)"><rect width="128" height="112" rx="18" fill="#c8243a" stroke="#00000014"/>
+<rect y="104" width="128" height="8" rx="4" fill="#00000022"/>
+<text x="12" y="30" font-family="'Plus Jakarta Sans','Segoe UI',Arial,sans-serif" font-weight="800" font-size="14" fill="#ffffff">Mendesak saja</text>
+<text x="12" y="92" font-family="ui-monospace,Menlo,Consolas,monospace" font-size="13" fill="#ffffff" opacity="0.85">#c8243a</text></g></svg>
