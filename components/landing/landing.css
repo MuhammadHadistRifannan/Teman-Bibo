@@ -125,9 +125,12 @@
 
 /* --------------------------------------------------------- 1 prologue -- */
 /* A pinned dolly, written as a timeline on the engine's --sc-p:
-     q1 / s1  0.06 to 0.50  the camera dollies in, the headline parts
-     q2 / s2  0.42 to 0.72  the camera tilts up to the sky, the ground leaves frame
-     q3 / s3  0.08 to 0.60  Bibo's letter flies off as a paper plane
+     0.12                   message 1 types out, message 2 types in (HeroTyper)
+     0.12 to 0.48           reading time; typing is forced complete by 0.42
+     q1 / s1  0.36 to 0.70  the camera dollies in
+     qc       0.48 to 0.62  the invitation fades away (held while still typing)
+     q2 / s2  0.54 to 0.84  the camera tilts up to the sky, the ground leaves frame
+     q3 / s3  0.36 to 0.76  Bibo's letter flies off as a paper plane
    s1 and s2 are smoothstepped. --mx / --my come from HeroCinema (pointer). */
 .hero { background: #3d2970; }
 .hero__stage {
@@ -138,12 +141,13 @@
   --bw: clamp(230px, 23vw, 350px);
   --bb: 15svh;
   --bxp: 76%;
-  --q1: clamp(0, calc((var(--sc-p, 0) - 0.06) / 0.44), 1);
-  --q2: clamp(0, calc((var(--sc-p, 0) - 0.42) / 0.3), 1);
+  --q1: clamp(0, calc((var(--sc-p, 0) - 0.36) / 0.34), 1);
+  --q2: clamp(0, calc((var(--sc-p, 0) - 0.54) / 0.3), 1);
+  --qc: clamp(0, calc((var(--sc-p, 0) - 0.48) / 0.14), 1);
   --s1: calc(var(--q1) * var(--q1) * (3 - 2 * var(--q1)));
   --s2: calc(var(--q2) * var(--q2) * (3 - 2 * var(--q2)));
-  /* q3 / s3  0.08 to 0.60  the paper plane climbs out of frame */
-  --q3: clamp(0, calc((var(--sc-p, 0) - 0.08) / 0.52), 1);
+  /* q3 / s3  0.36 to 0.76  the paper plane climbs out of frame */
+  --q3: clamp(0, calc((var(--sc-p, 0) - 0.36) / 0.4), 1);
   --s3: calc(var(--q3) * var(--q3) * (3 - 2 * var(--q3)));
 }
 /* the tilt ends on the colour the next section starts on: no seam */
@@ -186,49 +190,62 @@
   transform: translate3d(calc(var(--mx) * -56px), calc(var(--s1) * 60svh), 0);
 }
 
-/* the copy, centred */
+/* the copy, centred: two invitations that swap by typing (HeroTyper) */
 .hero__copy {
   position: absolute; z-index: 5;
   left: 50%; translate: -50% 0;
   top: calc(var(--bar-h) + 4svh);
   width: min(66rem, calc(100% - 2 * var(--sc-gutter)));
-  display: flex; flex-direction: column; align-items: center;
   text-align: center;
+  opacity: calc(1 - var(--qc));
+  transform: translateY(calc(var(--qc) * -5svh));
+  transition: opacity 320ms var(--sc-ease-out), transform 320ms var(--sc-ease-out);
 }
+/* never fade a message that is still being typed */
+.hero__stage[data-typing="true"] .hero__copy { opacity: 1; transform: none; }
+.hero__stage[data-typing="true"][data-gone="true"] .hero__copy { visibility: visible; }
+.typer { display: flex; flex-direction: column; align-items: center; }
+/* every message is laid out invisibly in the same cell, so lines never jump */
+.typer__cell { display: inline-grid; justify-items: center; align-items: start; }
+.typer__cell > * { grid-area: 1 / 1; }
+.typer__ghost { visibility: hidden; }
+.typer__live { white-space: pre-wrap; }
+.typer__caret {
+  display: inline-block; width: 0.08em; height: 0.95em; margin-left: 0.06em;
+  vertical-align: -0.08em; border-radius: 2px;
+  background: currentColor;
+  animation: caret 0.9s steps(1) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+/* sub line and button label swap softly instead of typing */
+.typer__soft { transition: opacity 260ms var(--sc-ease-out), transform 320ms var(--sc-ease-out); }
+.typer__soft[data-faded="true"] { opacity: 0; transform: translateY(6px); }
+
 .hero__title {
-  font-size: clamp(2.2rem, 0.9rem + 4.3vw, 5.2rem);
+  font-size: clamp(2.1rem, min(0.9rem + 3.4vw, 7.6svh), 4rem);
   font-weight: 800;
   line-height: 0.98;
   letter-spacing: -0.04em;
-  text-wrap: balance;
+  display: flex; flex-direction: column; align-items: center;
 }
-.hl { display: block; }
-.hw {
-  display: inline-block;
-  font-style: normal;
-  transform: translate3d(calc(var(--dx, 0) * var(--s1) * 38vw), calc(var(--s1) * -3svh), 0)
-             rotate(calc(var(--dx, 0) * var(--s1) * 9deg));
-  opacity: calc(1 - var(--s1) * 1.25);
-  will-change: transform, opacity;
-}
-em.hw { color: #ffc94a; }
-.hero__sub, .hero__actions {
-  opacity: calc(1 - var(--s1) * 2.2);
-  transform: translateY(calc(var(--s1) * 4svh));
-}
+.hero__title .typer__cell { display: grid; width: 100%; text-wrap: balance; align-items: end; }
+.hero__em { font-style: normal; color: #ffc94a; display: block; width: 100%; }
+.hero__em .typer__cell { align-items: start; }
 .hero__sub {
-  margin-top: 1.1rem;
-  font-size: var(--sc-t-lg);
+  margin-top: clamp(0.7rem, 1.8svh, 1.1rem);
+  font-size: clamp(1rem, min(0.9rem + 0.45vw, 2.7svh), 1.3rem);
   line-height: 1.45;
-  max-width: 40ch;
+  max-width: 42ch;
   text-wrap: balance;
   color: #f6e6f2;
 }
-.hero__actions { margin-top: 1.6rem; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.75rem 1.5rem; }
+.hero__sub .typer__cell { text-wrap: balance; }
+.hero__actions { margin-top: clamp(1rem, 2.6svh, 1.6rem); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.75rem 1.5rem; }
 .hero__stage .link { color: #fff7ee; }
 .hero__stage :focus-visible { outline-color: #fff7ee; }
-.hero__stage[data-gone="true"] :is(.hero__sub, .hero__actions) { visibility: hidden; }
+.hero__stage[data-gone="true"] .hero__copy { visibility: hidden; }
 
+.hero__beat em { font-style: normal; color: #ffa36b; }
 .hero__beat {
   position: absolute; z-index: 5;
   left: 50%; translate: -50% 0;
@@ -272,84 +289,7 @@ em.hw { color: #ffc94a; }
 .storyteller { position: absolute; left: 9%; bottom: calc(var(--bb) - 14px); width: clamp(260px, 26vw, 390px); }
 .storyteller svg { display: block; width: 100%; height: auto; }
 
-/* idle life for every elephant: breathing, ear flaps, a head tilt, trunk sway
-   and a blink, each on its own period so the loop never visibly repeats */
-.bf, .bf :is(.bf-upper, .bf-head, .bf-ear, .bf-eyes, .bf-trunk, .bf-tuft, .bf-cheeks, .bf-scarf-tail, .bf-talk-mouth) { transform-box: fill-box; }
-.bf { transform-origin: 50% 100%; }
-.bf-tuft { transform-origin: 50% 100%; }
-.bf-cheeks { transform-origin: 50% 50%; }
-.bf-scarf-tail { transform-origin: 30% 0%; }
-.bf-talk-mouth { transform-origin: 50% 30%; }
-.bf--listen .bf-trunk { transform-origin: 20% 0%; }
-
-/* gaze: --ex / --ey come from BiboLife (or are fixed for the little ones) */
-.bf-pupils { transform: translate(calc(var(--ex, 0) * 4.2px), calc(var(--ey, 0) * 4.6px)); transition: transform 140ms ease-out; }
-.bf-face { transform: translate(calc(var(--ex, 0) * 4px), calc(var(--ey, 0) * 2.6px)); transition: transform 220ms ease-out; }
-.bf-brows { transform: translateY(calc(var(--ey, 0) * 2px)); transition: transform 220ms ease-out; }
-
-/* happy: eyes squeeze, mouth grins, cheeks glow */
-.bf-eyes-open, .bf-eyes-happy, .bf-mouth-smile, .bf-mouth-open { transition: opacity 120ms ease-out; }
-[data-mood="happy"] .bf-eyes-open, [data-mood="happy"] .bf-mouth-smile { opacity: 0; }
-[data-mood="happy"] .bf-eyes-happy, [data-mood="happy"] .bf-mouth-open { opacity: 1; }
-[data-mood="happy"] .bf-brows { transform: translateY(-4px); }
-.bf-upper { transform-origin: 50% 100%; }
-.bf-head { transform-origin: 50% 88%; }
-.bf-ear--l { transform-origin: 96% 45%; }
-.bf-ear--r { transform-origin: 4% 45%; }
-.bf-eyes { transform-origin: 50% 50%; }
-.bf--stand .bf-trunk { transform-origin: 10% 46%; }
-.bf--tell .bf-trunk { transform-origin: 82% 10%; }
-@media (prefers-reduced-motion: no-preference) {
-  .bf-upper { animation: bf-breathe 3.4s ease-in-out infinite; }
-  .bf-head { animation: bf-tilt 6.2s ease-in-out infinite; }
-  .bf-ear--l { animation: bf-ear-l 2.9s ease-in-out infinite; }
-  .bf-ear--r { animation: bf-ear-r 2.9s ease-in-out -0.5s infinite; }
-  .bf-eyes { animation: bf-blink 4.7s ease-in-out infinite; }
-  .bf--stand .bf-trunk { animation: bf-trunk 3.3s ease-in-out infinite; }
-  .bf--tell .bf-head { animation: bf-nod 1.9s ease-in-out infinite; }
-  .bf--tell .bf-trunk { animation: bf-gesture 1.3s ease-in-out infinite; }
-  .bf--tell .bf-eyes { animation-duration: 3.6s; animation-delay: -1.4s; }
-  .bf--tell .bf-ear--l, .bf--tell .bf-ear--r { animation-duration: 2.2s; }
-  .talk__dot { animation: talk 1.2s ease-in-out infinite; }
-  .talk__dot:nth-of-type(2) { animation-delay: 0.15s; }
-  .talk__dot:nth-of-type(3) { animation-delay: 0.3s; }
-  .lantern-flame { animation: flicker 2.6s ease-in-out infinite; }
-  .bf-tuft { animation: bf-tuft 2.6s ease-in-out infinite; }
-  .bf-scarf-tail { animation: bf-flutter 2.2s ease-in-out infinite; }
-  .bf--tell .bf-talk-mouth { animation: bf-talk 0.45s ease-in-out infinite; }
-  .bf--tell .bf-brows { animation: bf-brow 1.9s ease-in-out infinite; }
-  .bf--listen .bf-head { animation: bf-agree 2.6s ease-in-out infinite; }
-  .bf--listen .bf-trunk { animation: bf-trunk 4s ease-in-out infinite; }
-  .heart-pop { transform-box: fill-box; transform-origin: 50% 100%; animation: heart-pop 3.4s ease-out infinite 0.8s; }
-
-  /* one-off gestures from BiboLife */
-  [data-act="hop"] .bf { animation: bf-hop 0.9s cubic-bezier(0.3, 0.7, 0.4, 1); }
-  [data-act="wiggle"] .bf-ear--l { animation: bf-ear-l 0.32s ease-in-out 4; }
-  [data-act="wiggle"] .bf-ear--r { animation: bf-ear-r 0.32s ease-in-out 4; }
-  [data-act="wave"] .bf-trunk { animation: bf-wave 0.6s ease-in-out 2; }
-  [data-mood="happy"] .bf-upper { animation: bf-bounce 0.5s ease-in-out infinite; }
-  [data-mood="happy"] .bf-cheeks { animation: bf-blush 0.9s ease-in-out infinite; }
-}
-@keyframes bf-tuft { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
-@keyframes bf-flutter { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-9deg); } }
-@keyframes bf-talk { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.45); } }
-@keyframes bf-brow { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-4px); } }
-@keyframes bf-agree { 0%, 100% { transform: rotate(4deg); } 30% { transform: rotate(6deg) translateY(4px); } 60% { transform: rotate(3deg); } }
-@keyframes heart-pop { 0% { opacity: 0; transform: translateY(14px) scale(0.4); } 15% { opacity: 1; transform: translateY(0) scale(1.1); } 60% { opacity: 1; transform: translateY(-14px) scale(1); } 80%, 100% { opacity: 0; transform: translateY(-26px) scale(0.9); } }
-@keyframes bf-hop { 0% { transform: none; } 22% { transform: translateY(2px) scale(1.05, 0.94); } 48% { transform: translateY(-18px) scale(0.97, 1.04); } 74% { transform: translateY(0) scale(1.06, 0.93); } 100% { transform: none; } }
-@keyframes bf-wave { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(16deg) translateY(-6px); } }
-@keyframes bf-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px) scale(1.02, 0.98); } }
-@keyframes bf-blush { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
-@keyframes bf-breathe { 50% { transform: translateY(-3px) scale(1.015, 0.988); } }
-@keyframes bf-tilt { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
-@keyframes bf-ear-l { 0%, 100% { transform: rotate(0deg); } 45% { transform: rotate(-11deg) scaleX(0.94); } }
-@keyframes bf-ear-r { 0%, 100% { transform: rotate(0deg); } 45% { transform: rotate(11deg) scaleX(0.94); } }
-@keyframes bf-blink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.08); } }
-@keyframes bf-trunk { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
-@keyframes bf-nod { 0%, 100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(3deg) translateY(3px); } }
-@keyframes bf-gesture { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
-@keyframes talk { 0%, 60%, 100% { opacity: 0.35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-4px); } }
-@keyframes flicker { 0%, 100% { opacity: 1; } 40% { opacity: 0.8; } 70% { opacity: 0.95; } }
+/* the elephants' idle life lives in components/brand/bibo.css */
 
 /* floating keepsakes: own depth (--d), part outward with the words (--fx) */
 .ft {
@@ -359,11 +299,11 @@ em.hw { color: #ffc94a; }
   opacity: calc(1 - var(--s1) * 1.2);
   filter: drop-shadow(0 10px 12px rgb(30 12 60 / 0.3));
 }
-.ft--env { width: 64px; left: 6%; top: 30%; rotate: -12deg; }
-.ft--plane { width: 60px; right: 6%; top: 24%; rotate: 8deg; }
+.ft--env { width: 64px; left: 3%; top: 44%; rotate: -12deg; }
+.ft--plane { width: 60px; right: 3%; top: 34%; rotate: 8deg; }
 .ft--heart { width: 34px; right: 4%; top: 46%; rotate: 10deg; }
-.ft--note { width: 40px; left: 5%; top: 50%; rotate: 9deg; }
-.ft--star { width: 26px; left: 22%; top: 13%; }
+.ft--note { width: 40px; left: 7%; top: 58%; rotate: 9deg; }
+.ft--star { width: 26px; left: 6%; top: 22%; }
 
 .firefly {
   position: absolute; border-radius: 50%;
@@ -382,7 +322,8 @@ em.hw { color: #ffc94a; }
 
 /* reduced motion: keep the fades that carry meaning, drop every movement */
 @media (prefers-reduced-motion: reduce) {
-  .plane, .bibo-flight, .hw, .ft, .hero__sub, .hero__actions { transform: none !important; }
+  .plane, .bibo-flight, .ft, .hero__copy { transform: none !important; }
+  .typer__caret { animation: none; }
   .bibo-flight { opacity: calc(1 - var(--s1) * 1.3); }
   .letter-flight { display: none; }
   .bibo--hero .bibo-letter { opacity: 1; }
@@ -391,23 +332,26 @@ em.hw { color: #ffc94a; }
 
 @media (max-width: 760px) {
   .hero__copy { top: calc(var(--bar-h) + 2svh); }
-  .hero__title { font-size: clamp(2.05rem, 0.9rem + 5.6vw, 2.8rem); }
-  .hero__sub { font-size: 1.02rem; margin-top: 0.9rem; }
-  .hero__actions { margin-top: 1.1rem; }
-  .hero__stage { --bw: min(52vw, 230px); --bb: 11svh; --bxp: 70%; }
+  .hero__title { font-size: clamp(1.75rem, 0.8rem + 4.6vw, 2.5rem); }
+  .hero__sub { font-size: 0.96rem; line-height: 1.5; margin-top: 0.8rem; }
+  .hero__actions { margin-top: 1rem; }
+  .hero__stage { --bw: min(42vw, 190px); --bb: 7svh; --bxp: 72%; }
   .storyteller { left: 1%; width: 44vw; bottom: calc(var(--bb) - 8px); }
   .hero__beat { top: 24svh; }
   .plane--mountains .plane-svg { height: 40svh; }
   .plane--hills .plane-svg { height: 36svh; bottom: 40px; }
   .plane--ground .plane-svg { height: calc(16svh + 150px); bottom: -90px; }
-  .ft--note, .ft--heart { display: none; }
-  .ft--env { width: 44px; left: 4%; top: 52%; }
-  .ft--plane { width: 42px; right: 4%; top: 50%; }
-  .ft--star { left: 8%; top: 46%; }
+  .ft--note, .ft--heart, .ft--env, .ft--plane { display: none; }
+  .ft--star { left: 6%; top: 12%; }
   .sky-deco { display: none; }
 }
-@media (max-width: 760px) and (max-height: 700px) {
-  .hero__sub { display: none; }
+/* short laptop screens: keep Bibo clear of the buttons */
+@media (min-width: 761px) and (max-height: 760px) {
+  .hero__stage { --bw: clamp(190px, 19vw, 260px); --bb: 9svh; --bxp: 80%; }
+}
+@media (max-width: 760px) and (max-height: 740px) {
+  .hero__sub { font-size: 0.88rem; }
+  .hero__stage { --bw: min(36vw, 160px); --bb: 5svh; }
 }
 
 /* ---------------------------------------------------------- 2 silence -- */
@@ -506,46 +450,128 @@ em.hw { color: #ffc94a; }
 }
 
 /* ---------------------------------------------------------- 4 handled -- */
-/* Twilight: a warm horizon glows under the rail, the way the hero's sun did. */
+/* Twilight: a warm horizon glows under the rail. The title holds still while
+   the app's flow rolls past as pastel story cards (picture-book style). */
 .handled { background: #211741; }
 .handled__stage {
-  display: flex; align-items: center;
+  display: flex; flex-direction: column; justify-content: center;
+  gap: clamp(1rem, 3svh, 2.2rem);
+  padding-top: var(--bar-h);
   background:
     radial-gradient(60% 34% at 50% 76%, rgb(239 129 105 / 0.32), transparent 70%),
     linear-gradient(#211741, #34245e 45%, #3a2668 60%, #1b1433);
 }
+.handled__head { text-align: center; padding-inline: var(--sc-gutter); }
+.handled__eyebrow {
+  display: inline-block;
+  padding: 0.3rem 0.85rem; border-radius: 999px;
+  background: var(--tb-night-surface); color: #ffd27a;
+  font-size: var(--sc-t-xs); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 2px 0 var(--tb-night-ledge);
+}
+.handled__title {
+  margin-top: 0.7rem;
+  font-size: clamp(1.9rem, min(1rem + 2.6vw, 6svh), 3.2rem);
+  font-weight: 800; line-height: 1.05; letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.handled__lede { margin: 0.6rem auto 0; max-width: 46ch; color: var(--ink-soft); text-wrap: balance; }
+
 .rail {
+  position: relative;
   align-items: stretch;
-  gap: clamp(1rem, 2vw, 1.75rem);
-  padding-inline: var(--sc-gutter);
-  padding-block: calc(var(--bar-h) + 1rem) 2rem;
+  gap: clamp(1.1rem, 2vw, 1.75rem);
+  padding: 0.9rem var(--sc-gutter) 1.6rem;
+  margin: 0;
+  list-style: none;
 }
 .rail > * { flex: 0 0 auto; }
-.rail__lead { width: min(28rem, 82vw); align-self: center; padding-right: 2rem; }
-.rail__lead > * + * { margin-top: 1rem; }
+/* the path the story travels, peeking between the cards */
+.rail.flow::before {
+  content: ""; position: absolute; z-index: -1;
+  left: 0; right: 0; top: 50%;
+  border-top: 3px dashed rgb(255 210 122 / 0.35);
+}
 
-.slip {
+.step {
+  --tone: #fff0c4; --ledge: #e8cf8a; --ink: #2e1f5e; --soft: #5b4d7a;
   position: relative;
-  width: clamp(16rem, 22vw, 20rem);
-  padding: 1.75rem 1.6rem 1.9rem;
-  display: flex; flex-direction: column; gap: 0.75rem;
+  width: clamp(16.5rem, 21vw, 20rem);
+  height: clamp(22rem, 58svh, 29rem);
+  padding: clamp(1.2rem, 2.6svh, 1.7rem) 1.4rem 0;
+  border-radius: 30px;
+  background: var(--tone);
+  color: var(--ink);
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7), 0 7px 0 var(--ledge), 0 24px 40px -18px rgb(10 4 30 / 0.7);
+  /* each card is its own layer, so the elephants' idle animation repaints
+     one card, not the whole wide rail while it pans */
+  will-change: transform;
+  contain: layout paint;
 }
-.slip:nth-of-type(odd) { rotate: -1.4deg; }
-.slip:nth-of-type(even) { rotate: 1.1deg; translate: 0 1.2rem; }
-.slip__icon {
-  width: 52px; height: 52px; border-radius: 16px;
+.step--butter { --tone: #fff0c4; --ledge: #e8cf8a; }
+.step--sky { --tone: #dcebf8; --ledge: #a9c7e6; }
+.step--lilac { --tone: #e9e3fb; --ledge: #c6b9ee; }
+.step--mint { --tone: #e2f2ea; --ledge: #a8d6bf; }
+.step--peach { --tone: #ffe6d5; --ledge: #f2bc98; }
+.step__n {
+  position: absolute; left: 1rem; top: 1rem;
+  width: 34px; height: 34px; border-radius: 50%;
   display: grid; place-items: center;
-  background: #efe7fb; color: #4b2c80;
-  box-shadow: inset 0 1px 0 #ffffff, 0 3px 0 #d6c8ee;
+  background: var(--tb-accent); color: var(--tb-accent-ink);
+  font-weight: 800; font-size: 0.95rem;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 3px 0 #d4612a;
 }
-.slip h3 { font-size: var(--sc-t-xl); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
-.slip p { color: var(--tb-ink-soft); line-height: 1.55; }
-.rail__note { width: min(22rem, 78vw); align-self: center; padding-left: 1rem; }
-.rail__note p { font-size: var(--sc-t-xl); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+.step__title {
+  margin-top: 0.4rem;
+  padding-inline: 1.4rem;
+  font-size: clamp(1.25rem, min(0.9rem + 0.9vw, 3.4svh), 1.6rem);
+  font-weight: 800; line-height: 1.12; letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.step__body {
+  margin-top: 0.6rem;
+  font-size: clamp(0.86rem, min(0.8rem + 0.2vw, 2.1svh), 0.96rem);
+  line-height: 1.5; font-weight: 500;
+  color: var(--soft);
+  text-wrap: pretty;
+}
+.step__art { margin-top: auto; width: 112%; flex: 1 1 auto; min-height: 0; display: flex; align-items: flex-end; }
+.step__svg { display: block; width: 100%; height: 100%; max-height: 15rem; }
+
+/* the last card hands over to the deadline scene */
+.step--note {
+  --tone: var(--tb-night-surface); --ledge: var(--tb-night-ledge); --ink: #fff7ee; --soft: #cdc3e4;
+  justify-content: center;
+  padding-inline: 1.6rem;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 7px 0 var(--ledge), 0 24px 40px -18px rgb(10 4 30 / 0.7);
+}
+.step--note .step__title { font-size: clamp(1.4rem, 1rem + 1vw, 1.9rem); padding: 0; }
+
+/* little life in the art */
+.art-fly, .art-bob, .art-pop, .art-twinkle, .art-hand { transform-box: fill-box; }
+.art-pop { transform-origin: 50% 100%; }
+.art-twinkle { transform-origin: 50% 50%; }
+.art-hand { transform-origin: 50% 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  .art-fly { animation: art-fly 3.2s ease-in-out infinite; }
+  .art-bob { animation: art-bob 3.6s ease-in-out infinite; }
+  .art-pop { animation: art-pop 2.8s ease-in-out infinite; }
+  .art-pop--late { animation-delay: 1.4s; }
+  .art-twinkle { animation: art-twinkle 2.2s ease-in-out infinite; }
+  .art-hand { animation: art-hand 6s steps(12) infinite; }
+}
+@keyframes art-fly { 50% { transform: translate(6px, -8px) rotate(-4deg); } }
+@keyframes art-bob { 50% { transform: translateY(-6px); } }
+@keyframes art-pop { 0%, 100% { transform: scale(0.9); opacity: 0.85; } 50% { transform: scale(1.08) translateY(-4px); opacity: 1; } }
+@keyframes art-twinkle { 50% { transform: scale(0.6) rotate(20deg); opacity: 0.6; } }
+@keyframes art-hand { to { transform: rotate(360deg); } }
 
 @media (max-width: 760px) {
-  .slip { width: 76vw; }
-  .rail { padding-block: calc(var(--bar-h) + 1rem) 3rem; }
+  .step { width: 76vw; height: clamp(22rem, 60svh, 27rem); }
+  .handled__lede { font-size: 0.95rem; }
 }
 
 /* ------------------------------------------------------------- 5 peak -- */

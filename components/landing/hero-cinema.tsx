@@ -7,9 +7,6 @@ import { useEffect } from "react";
  * the engine's --sc-p on #beranda; this component only feeds it what CSS
  * cannot know:
  *
- *  - --dx on every headline word: -1..1 by how far the word sits from the
- *    centre of its line, so the headline parts outward as the letter
- *    climbs through it (re-measured on resize and after fonts load).
  *  - --mx / --my: the pointer, lerped, so every plane leans a little.
  *    Fine pointers only, never under reduced motion.
  *  - data-gone once the copy has faded, so keyboard focus cannot land on
@@ -25,22 +22,6 @@ export function HeroCinema() {
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-    // ------------------------------------------------ word parting vectors
-    const words = Array.from(stage.querySelectorAll<HTMLElement>(".hw"));
-    const measure = () => {
-      const centre = stage.getBoundingClientRect().left + stage.clientWidth / 2;
-      for (const w of words) {
-        const r = w.getBoundingClientRect();
-        const offset = (r.left + r.width / 2 - centre) / (stage.clientWidth / 2);
-        const dir = Math.max(-1, Math.min(1, offset * 1.6));
-        // a word sitting dead centre still has to leave: push it the way it leans
-        w.style.setProperty("--dx", (Math.abs(dir) < 0.2 ? (dir < 0 ? -0.35 : 0.35) : dir).toFixed(3));
-      }
-    };
-    measure();
-    document.fonts?.ready.then(measure).catch(() => {});
-    window.addEventListener("resize", measure);
 
     // ------------------------------------------------------- pointer lean
     const target = { x: 0, y: 0 };
@@ -65,7 +46,7 @@ export function HeroCinema() {
     const onScroll = () => {
       sf = 0;
       const p = parseFloat(hero.style.getPropertyValue("--sc-p")) || 0;
-      stage.dataset.gone = String(p > 0.42);
+      stage.dataset.gone = String(p > 0.6);
       if (bar) {
         const over = hero.getBoundingClientRect().bottom > bar.offsetHeight;
         bar.dataset.tone = over ? "dusk" : "solid";
@@ -79,7 +60,6 @@ export function HeroCinema() {
     const settle = window.setTimeout(onScroll, 400);
 
     return () => {
-      window.removeEventListener("resize", measure);
       window.removeEventListener("pointermove", onPointer);
       window.removeEventListener("scroll", schedule);
       window.clearTimeout(settle);

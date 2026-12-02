@@ -679,6 +679,8 @@ teman-bibo/
 │       ├── scrollcraft-mount.tsx
 │       └── landing.css      # seluruh gaya landing + animasi gajah
 ├── styles/scrollcraft.css   # gaya dasar mesin scroll-craft
+├── Dockerfile               # image produksi (Next.js standalone)
+├── docker-compose.yml       # service web, port 3100 → 3000
 ├── public/scrollcraft/      # mesin scroll-craft (vanilla JS)
 ├── scrollcraft/builds/      # brief desain dan riwayat revisi landing
 ├── docs/
@@ -712,6 +714,32 @@ npm run dev
 ```
 
 Lalu buka **http://localhost:3000** di browser, dan Bibo sudah menunggumu. 🐘
+
+### Atau pakai Docker 🐳
+
+Nggak mau pasang Node.js? Jalankan lewat Docker. Image-nya dibangun dari output *standalone* Next.js, jadi kecil dan berjalan sebagai user non-root.
+
+```bash
+# build image lalu jalankan container di background
+docker compose up -d --build
+
+# cek status (harus "healthy")
+docker compose ps
+
+# lihat log
+docker compose logs -f web
+
+# hentikan
+docker compose down
+```
+
+Lalu buka **http://localhost:3100**. Mau pakai port lain? Jalankan `HOST_PORT=8080 docker compose up -d`.
+
+| File | Isinya |
+| --- | --- |
+| [`Dockerfile`](Dockerfile) | Build 3 tahap: `deps` (npm ci) → `builder` (next build) → `runner` (cuma `server.js` + aset statis) |
+| [`docker-compose.yml`](docker-compose.yml) | Service `web`, port `3100 → 3000`, restart otomatis, membaca `.env.local` kalau ada |
+| [`.dockerignore`](.dockerignore) | Menjaga `node_modules`, `.env*`, dan file dokumentasi tetap di luar image |
 
 ### Perintah yang tersedia
 

@@ -1,0 +1,21 @@
+name: teman-bibo
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: teman-bibo:latest
+    container_name: teman-bibo
+    restart: unless-stopped
+    ports:
+      # host port is configurable: HOST_PORT=8080 docker compose up -d
+      - "${HOST_PORT:-3100}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOSTNAME: 0.0.0.0
+    # Supabase / Better Auth keys go in .env.local (git-ignored); optional for now
+    env_file:
+      - path: .env.local
+        required: false

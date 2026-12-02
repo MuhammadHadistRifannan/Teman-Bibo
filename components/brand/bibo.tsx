@@ -1,4 +1,5 @@
 import type { SVGProps } from "react";
+import "./bibo.css";
 
 /**
  * Bibo: a small, round elephant who listens and carries a student's story to
@@ -12,6 +13,7 @@ import type { SVGProps } from "react";
  * pose="sit"     trunk curled down, holding a blank ticket (close)
  * pose="tell"    sitting, mouth open, trunk waving: telling a story
  * pose="listen"  sitting, trunk curled, smiling: hearing one
+ * pose="sad"     sitting, ears drooping, teary, trunk limp (404 page)
  *
  * Expression is driven from CSS (landing.css):
  *  - --ex / --ey (-1..1) on any ancestor: where the eyes look. The pupils
@@ -20,7 +22,7 @@ import type { SVGProps } from "react";
  *  - data-act="hop" | "wiggle" | "wave": one-off gestures.
  *  - bf-* classes carry the idle loop (breathing, ears, tilt, blink).
  */
-type Pose = "stand" | "sit" | "tell" | "listen";
+type Pose = "stand" | "sit" | "tell" | "listen" | "sad";
 
 export const BIBO = {
   body: "#cfc7ee",
@@ -41,6 +43,10 @@ export function BiboFigure({ pose = "stand", rough = true, colors }: { pose?: Po
   const C = { ...BIBO, ...colors };
   const stand = pose === "stand";
   const tell = pose === "tell";
+  const sad = pose === "sad";
+  // drooping ears: a static wrapper so the idle flap still plays on top
+  const droopL = sad ? "rotate(-16 98 96)" : undefined;
+  const droopR = sad ? "rotate(16 162 96)" : undefined;
   return (
     <g filter={rough ? "url(#tb-rough-sm)" : undefined} className={`bf bf--${pose}`}>
       {stand ? (
@@ -67,14 +73,18 @@ export function BiboFigure({ pose = "stand", rough = true, colors }: { pose?: Po
         <g className="bf-head">
           {/* ears hang behind the head and over the shoulders */}
           <g className="bf-ear bf-ear--l">
-            <path d="M100 62 C 70 38, 22 50, 22 94 C 22 134, 60 152, 98 128 Z" fill={C.body} />
-            <path d="M94 72 C 72 56, 38 66, 38 96 C 38 122, 66 134, 90 120 Z" fill={C.ear} />
-            <path d="M50 84 C 52 100, 60 112, 74 118" stroke={C.line} strokeWidth="2.4" fill="none" strokeLinecap="round" opacity="0.75" />
+            <g transform={droopL}>
+              <path d="M100 62 C 70 38, 22 50, 22 94 C 22 134, 60 152, 98 128 Z" fill={C.body} />
+              <path d="M94 72 C 72 56, 38 66, 38 96 C 38 122, 66 134, 90 120 Z" fill={C.ear} />
+              <path d="M50 84 C 52 100, 60 112, 74 118" stroke={C.line} strokeWidth="2.4" fill="none" strokeLinecap="round" opacity="0.75" />
+            </g>
           </g>
           <g className="bf-ear bf-ear--r">
-            <path d="M160 62 C 190 38, 238 50, 238 94 C 238 134, 200 152, 162 128 Z" fill={C.body} />
-            <path d="M166 72 C 188 56, 222 66, 222 96 C 222 122, 194 134, 170 120 Z" fill={C.ear} />
-            <path d="M210 84 C 208 100, 200 112, 186 118" stroke={C.line} strokeWidth="2.4" fill="none" strokeLinecap="round" opacity="0.75" />
+            <g transform={droopR}>
+              <path d="M160 62 C 190 38, 238 50, 238 94 C 238 134, 200 152, 162 128 Z" fill={C.body} />
+              <path d="M166 72 C 188 56, 222 66, 222 96 C 222 122, 194 134, 170 120 Z" fill={C.ear} />
+              <path d="M210 84 C 208 100, 200 112, 186 118" stroke={C.line} strokeWidth="2.4" fill="none" strokeLinecap="round" opacity="0.75" />
+            </g>
           </g>
 
           <ellipse cx="130" cy="96" rx="60" ry="56" fill={C.body} />
@@ -94,13 +104,19 @@ export function BiboFigure({ pose = "stand", rough = true, colors }: { pose?: Po
                   <circle cx="108.4" cy="88.2" r="2.2" fill={C.white} />
                   <circle cx="156.4" cy="88.2" r="2.2" fill={C.white} />
                 </g>
+                {sad ? (
+                  // heavy lids, lower on the outside: a sad, tired look
+                  <path d="M93 75 H119 V82 Q106 88 93 87 Z M141 75 H167 V87 Q154 88 141 82 Z" fill={C.body} />
+                ) : null}
               </g>
               <g className="bf-eyes-happy" opacity="0">
                 <path d="M95 94 q11 -14 22 0 M143 94 q11 -14 22 0" stroke={C.ink} strokeWidth="4.4" fill="none" strokeLinecap="round" />
               </g>
             </g>
             <g className="bf-brows">
-              {tell ? (
+              {sad ? (
+                <path d="M95 77 q10 -2 19 -9 M146 68 q9 7 19 9" stroke={C.shade} strokeWidth="3.6" fill="none" strokeLinecap="round" />
+              ) : tell ? (
                 <path d="M95 70 q10 -8 20 -3 M145 67 q10 -5 20 3" stroke={C.shade} strokeWidth="3.4" fill="none" strokeLinecap="round" />
               ) : (
                 <path d="M96 73 q10 -6 19 -2 M145 71 q9 -4 19 2" stroke={C.shade} strokeWidth="3.4" fill="none" strokeLinecap="round" />
@@ -123,6 +139,11 @@ export function BiboFigure({ pose = "stand", rough = true, colors }: { pose?: Po
                   <path d="M130 106 C 130 132, 112 146, 98 134 C 88 126, 86 112, 92 102" stroke={C.body} strokeWidth="19" fill="none" strokeLinecap="round" />
                   <path d="M122 122 q7 4 13 -1 M100 128 q4 -6 -1 -12" stroke={C.line} strokeWidth="2.2" fill="none" strokeLinecap="round" opacity="0.8" />
                 </g>
+              </>
+            ) : sad ? (
+              <>
+                <path d="M109 127 q7 -7 15 -1" stroke={C.ink} strokeWidth="2.8" fill="none" strokeLinecap="round" />
+                <path className="bf-tear" d="M96 102 c -3 5 -4 8 -1 10 c 3 1 5 -2 3 -6 z" fill="#8fd3ff" />
               </>
             ) : (
               <>
@@ -157,6 +178,14 @@ export function BiboFigure({ pose = "stand", rough = true, colors }: { pose?: Po
                 <path d="M130 106 C 128 130, 124 146, 132 158" stroke={C.body} strokeWidth="20" fill="none" strokeLinecap="round" />
                 <path d="M122 124 q8 4 15 0 M121 140 q8 4 15 0" stroke={C.line} strokeWidth="2.2" fill="none" strokeLinecap="round" opacity="0.8" />
               </>
+            ) : null}
+
+            {sad ? (
+              <g className="bf-trunk">
+                <path d="M130 106 C 131 136, 130 156, 120 168 C 112 177, 102 172, 108 164" stroke={C.shade} strokeWidth="25" fill="none" strokeLinecap="round" />
+                <path d="M130 106 C 131 136, 130 156, 120 168 C 112 177, 102 172, 108 164" stroke={C.body} strokeWidth="19" fill="none" strokeLinecap="round" />
+                <path d="M123 124 q8 4 15 0 M122 144 q8 4 14 0" stroke={C.line} strokeWidth="2.2" fill="none" strokeLinecap="round" opacity="0.8" />
+              </g>
             ) : null}
 
             {pose === "listen" ? (

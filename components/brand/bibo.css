@@ -1,0 +1,98 @@
+/* Bibo's idle life: breathing, ear flaps, a head tilt, trunk sway, blinks,
+   gaze (--ex/--ey), the happy mood, one-off gestures, and the sad pose.
+   Imported by components/brand/bibo.tsx so every page that shows Bibo has it. */
+
+/* idle life for every elephant: breathing, ear flaps, a head tilt, trunk sway
+   and a blink, each on its own period so the loop never visibly repeats */
+.bf, .bf :is(.bf-upper, .bf-head, .bf-ear, .bf-eyes, .bf-trunk, .bf-tuft, .bf-cheeks, .bf-scarf-tail, .bf-talk-mouth) { transform-box: fill-box; }
+.bf { transform-origin: 50% 100%; }
+.bf-tuft { transform-origin: 50% 100%; }
+.bf-cheeks { transform-origin: 50% 50%; }
+.bf-scarf-tail { transform-origin: 30% 0%; }
+.bf-talk-mouth { transform-origin: 50% 30%; }
+.bf--listen .bf-trunk { transform-origin: 20% 0%; }
+
+/* gaze: --ex / --ey come from BiboLife (or are fixed for the little ones) */
+.bf-pupils { transform: translate(calc(var(--ex, 0) * 4.2px), calc(var(--ey, 0) * 4.6px)); transition: transform 140ms ease-out; }
+.bf-face { transform: translate(calc(var(--ex, 0) * 4px), calc(var(--ey, 0) * 2.6px)); transition: transform 220ms ease-out; }
+.bf-brows { transform: translateY(calc(var(--ey, 0) * 2px)); transition: transform 220ms ease-out; }
+
+/* happy: eyes squeeze, mouth grins, cheeks glow */
+.bf-eyes-open, .bf-eyes-happy, .bf-mouth-smile, .bf-mouth-open { transition: opacity 120ms ease-out; }
+[data-mood="happy"] .bf-eyes-open, [data-mood="happy"] .bf-mouth-smile { opacity: 0; }
+[data-mood="happy"] .bf-eyes-happy, [data-mood="happy"] .bf-mouth-open { opacity: 1; }
+[data-mood="happy"] .bf-brows { transform: translateY(-4px); }
+.bf-upper { transform-origin: 50% 100%; }
+.bf-head { transform-origin: 50% 88%; }
+.bf-ear--l { transform-origin: 96% 45%; }
+.bf-ear--r { transform-origin: 4% 45%; }
+.bf-eyes { transform-origin: 50% 50%; }
+.bf--stand .bf-trunk { transform-origin: 10% 46%; }
+.bf--tell .bf-trunk { transform-origin: 82% 10%; }
+@media (prefers-reduced-motion: no-preference) {
+  .bf-upper { animation: bf-breathe 3.4s ease-in-out infinite; }
+  .bf-head { animation: bf-tilt 6.2s ease-in-out infinite; }
+  .bf-ear--l { animation: bf-ear-l 2.9s ease-in-out infinite; }
+  .bf-ear--r { animation: bf-ear-r 2.9s ease-in-out -0.5s infinite; }
+  .bf-eyes { animation: bf-blink 4.7s ease-in-out infinite; }
+  .bf--stand .bf-trunk { animation: bf-trunk 3.3s ease-in-out infinite; }
+  .bf--tell .bf-head { animation: bf-nod 1.9s ease-in-out infinite; }
+  .bf--tell .bf-trunk { animation: bf-gesture 1.3s ease-in-out infinite; }
+  .bf--tell .bf-eyes { animation-duration: 3.6s; animation-delay: -1.4s; }
+  .bf--tell .bf-ear--l, .bf--tell .bf-ear--r { animation-duration: 2.2s; }
+  .talk__dot { animation: talk 1.2s ease-in-out infinite; }
+  .talk__dot:nth-of-type(2) { animation-delay: 0.15s; }
+  .talk__dot:nth-of-type(3) { animation-delay: 0.3s; }
+  .lantern-flame { animation: flicker 2.6s ease-in-out infinite; }
+  .bf-tuft { animation: bf-tuft 2.6s ease-in-out infinite; }
+  .bf-scarf-tail { animation: bf-flutter 2.2s ease-in-out infinite; }
+  .bf--tell .bf-talk-mouth { animation: bf-talk 0.45s ease-in-out infinite; }
+  .bf--tell .bf-brows { animation: bf-brow 1.9s ease-in-out infinite; }
+  .bf--listen .bf-head { animation: bf-agree 2.6s ease-in-out infinite; }
+  .bf--listen .bf-trunk { animation: bf-trunk 4s ease-in-out infinite; }
+  .heart-pop { transform-box: fill-box; transform-origin: 50% 100%; animation: heart-pop 3.4s ease-out infinite 0.8s; }
+
+  /* one-off gestures from BiboLife */
+  [data-act="hop"] .bf { animation: bf-hop 0.9s cubic-bezier(0.3, 0.7, 0.4, 1); }
+  [data-act="wiggle"] .bf-ear--l { animation: bf-ear-l 0.32s ease-in-out 4; }
+  [data-act="wiggle"] .bf-ear--r { animation: bf-ear-r 0.32s ease-in-out 4; }
+  [data-act="wave"] .bf-trunk { animation: bf-wave 0.6s ease-in-out 2; }
+  [data-mood="happy"] .bf-upper { animation: bf-bounce 0.5s ease-in-out infinite; }
+  [data-mood="happy"] .bf-cheeks { animation: bf-blush 0.9s ease-in-out infinite; }
+}
+@keyframes bf-tuft { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
+@keyframes bf-flutter { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-9deg); } }
+@keyframes bf-talk { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.45); } }
+@keyframes bf-brow { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-4px); } }
+@keyframes bf-agree { 0%, 100% { transform: rotate(4deg); } 30% { transform: rotate(6deg) translateY(4px); } 60% { transform: rotate(3deg); } }
+@keyframes heart-pop { 0% { opacity: 0; transform: translateY(14px) scale(0.4); } 15% { opacity: 1; transform: translateY(0) scale(1.1); } 60% { opacity: 1; transform: translateY(-14px) scale(1); } 80%, 100% { opacity: 0; transform: translateY(-26px) scale(0.9); } }
+@keyframes bf-hop { 0% { transform: none; } 22% { transform: translateY(2px) scale(1.05, 0.94); } 48% { transform: translateY(-18px) scale(0.97, 1.04); } 74% { transform: translateY(0) scale(1.06, 0.93); } 100% { transform: none; } }
+@keyframes bf-wave { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(16deg) translateY(-6px); } }
+@keyframes bf-bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px) scale(1.02, 0.98); } }
+@keyframes bf-blush { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
+@keyframes bf-breathe { 50% { transform: translateY(-3px) scale(1.015, 0.988); } }
+@keyframes bf-tilt { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes bf-ear-l { 0%, 100% { transform: rotate(0deg); } 45% { transform: rotate(-11deg) scaleX(0.94); } }
+@keyframes bf-ear-r { 0%, 100% { transform: rotate(0deg); } 45% { transform: rotate(11deg) scaleX(0.94); } }
+@keyframes bf-blink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.08); } }
+@keyframes bf-trunk { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
+@keyframes bf-nod { 0%, 100% { transform: rotate(-2deg) translateY(0); } 50% { transform: rotate(3deg) translateY(3px); } }
+@keyframes bf-gesture { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
+@keyframes talk { 0%, 60%, 100% { opacity: 0.35; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-4px); } }
+@keyframes flicker { 0%, 100% { opacity: 1; } 40% { opacity: 0.8; } 70% { opacity: 0.95; } }
+
+
+/* sad (404): a slow sigh, a low head, a tear that keeps falling */
+.bf--sad .bf-trunk { transform-origin: 50% 0%; }
+.bf-tear { transform-box: fill-box; transform-origin: 50% 0%; }
+@media (prefers-reduced-motion: no-preference) {
+  .bf--sad .bf-upper { animation: bf-sigh 4.8s ease-in-out infinite; }
+  .bf--sad .bf-head { animation: bf-droop 7s ease-in-out infinite; }
+  .bf--sad .bf-ear--l, .bf--sad .bf-ear--r { animation-duration: 5.5s; }
+  .bf--sad .bf-trunk { animation: bf-trunk 5s ease-in-out infinite; }
+  .bf--sad .bf-scarf-tail { animation-duration: 4s; }
+  .bf-tear { animation: bf-tear 3.6s ease-in infinite 0.6s; }
+}
+@keyframes bf-sigh { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-2px) scale(1.01, 0.995); } 60% { transform: translateY(2px) scale(1.015, 0.985); } }
+@keyframes bf-droop { 0%, 100% { transform: rotate(2deg) translateY(2px); } 50% { transform: rotate(5deg) translateY(4px); } }
+@keyframes bf-tear { 0% { opacity: 0; transform: translateY(0) scale(0.6); } 15% { opacity: 1; transform: translateY(0) scale(1); } 70% { opacity: 1; transform: translateY(16px); } 85%, 100% { opacity: 0; transform: translateY(22px); } }

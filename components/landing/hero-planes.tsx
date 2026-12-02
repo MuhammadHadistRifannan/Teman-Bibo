@@ -88,7 +88,7 @@ export function SkyPlane() {
         </g>
 
         {/* a small ringed planet and a crescent moon */}
-        <g transform="translate(1090 175)" className="sky-deco">
+        <g transform="translate(1190 330)" className="sky-deco">
           <circle r="26" fill="#ef7b78" />
           <path d="M-14 -12 a 18 18 0 0 1 14 -8" stroke="#ffb19c" strokeWidth="3" fill="none" strokeLinecap="round" />
           <ellipse rx="46" ry="11" fill="none" stroke="#ffc9d6" strokeWidth="4" opacity="0.85" transform="rotate(-18)" />

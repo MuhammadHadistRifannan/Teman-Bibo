@@ -1,0 +1,23 @@
+# dependencies and build output are recreated inside the image
+node_modules
+.next
+out
+build
+
+# never bake secrets into an image
+.env*
+
+# not needed to build or run the app
+.git
+.gitignore
+lab
+docs
+scrollcraft
+*.md
+*.pdf
+*.tsbuildinfo
+npm-debug.log*
+.DS_Store
+Dockerfile
+docker-compose.yml
+.dockerignore

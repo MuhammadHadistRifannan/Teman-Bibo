@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // standalone: `next build` emits .next/standalone (server.js + only the
+  // traced node_modules) so the Docker image stays small. See Dockerfile.
+  output: "standalone",
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
