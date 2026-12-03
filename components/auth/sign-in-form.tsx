@@ -17,10 +17,8 @@ export function SignInForm({ googleEnabled = false }: { googleEnabled?: boolean 
   const params = useSearchParams();
   const lanjut = safeNext(params.get("lanjut"));
   const [errors, setErrors] = useState<Record<string, string>>({});
-  // Better Auth mengembalikan ke /masuk?google=gagal kalau login Google batal atau gagal.
-  const [formError, setFormError] = useState<string | null>(
-    params.get("google") === "gagal" ? "Masuk dengan Google belum berhasil. Coba lagi atau pakai email dan kata sandi." : null,
-  );
+  // Better Auth mengembalikan ke /masuk?google=gagal&error=<kode> kalau login Google batal atau gagal.
+  const [formError, setFormError] = useState<string | null>(() => googleErrorMessage(params));
   const [pending, setPending] = useState(false);
   const [googlePending, setGooglePending] = useState(false);
   const hydrated = useHydrated();
@@ -137,4 +135,19 @@ export function SignInForm({ googleEnabled = false }: { googleEnabled?: boolean 
       </p>
     </form>
   );
+}
+
+/** Pesan untuk kegagalan login Google, berdasarkan kode error dari Better Auth. */
+function googleErrorMessage(params: URLSearchParams): string | null {
+  if (params.get("google") !== "gagal") return null;
+  switch (params.get("error")) {
+    case "account_not_linked":
+      // Akun email+sandi tidak disambung otomatis ke Google, supaya email yang didaftarkan
+      // orang lain lebih dulu tidak bisa dipakai untuk mengambil alih akun pemilik aslinya.
+      return "Email Google ini sudah terdaftar dengan kata sandi. Masuk pakai email dan kata sandimu di bawah.";
+    case "access_denied":
+      return "Masuk dengan Google dibatalkan. Coba lagi, atau pakai email dan kata sandi.";
+    default:
+      return "Masuk dengan Google belum berhasil. Coba lagi atau pakai email dan kata sandi.";
+  }
 }
