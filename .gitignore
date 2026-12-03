@@ -45,3 +45,7 @@ next-env.d.ts
 
 # rulebook panitia (tidak dipublikasikan)
 /Rulebook*.pdf
+
+# prisma client hasil generate (dibuat ulang oleh `prisma generate` / postinstall)
+/lib/generated
+!.env.example
