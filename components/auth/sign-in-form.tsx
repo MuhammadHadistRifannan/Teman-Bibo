@@ -12,12 +12,17 @@ import { fieldErrors, signInSchema } from "@/lib/validation/auth";
 import { PasswordInput } from "@/components/auth/password-input";
 import { useHydrated } from "@/components/auth/use-hydrated";
 
-export function SignInForm() {
+export function SignInForm({ googleEnabled = false }: { googleEnabled?: boolean }) {
   const router = useRouter();
-  const lanjut = safeNext(useSearchParams().get("lanjut"));
+  const params = useSearchParams();
+  const lanjut = safeNext(params.get("lanjut"));
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [formError, setFormError] = useState<string | null>(null);
+  // Better Auth mengembalikan ke /masuk?google=gagal kalau login Google batal atau gagal.
+  const [formError, setFormError] = useState<string | null>(
+    params.get("google") === "gagal" ? "Masuk dengan Google belum berhasil. Coba lagi atau pakai email dan kata sandi." : null,
+  );
   const [pending, setPending] = useState(false);
+  const [googlePending, setGooglePending] = useState(false);
   const hydrated = useHydrated();
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -51,6 +56,21 @@ export function SignInForm() {
     // Tujuan dihitung dari peran; halaman tujuan tetap memeriksa hak akses di server.
     router.replace(lanjut ?? homeFor(result.user));
     router.refresh();
+  }
+
+  async function onGoogle() {
+    setFormError(null);
+    setGooglePending(true);
+    const { error } = await authClient.signIn.social({
+      provider: "google",
+      // /dasbor membaca session server lalu mengarahkan sesuai peran. homeFor tetap dipakai di server.
+      callbackURL: lanjut ?? "/dasbor",
+      errorCallbackURL: "/masuk?google=gagal",
+    });
+    if (error) {
+      setGooglePending(false);
+      setFormError("Masuk dengan Google belum berhasil. Coba lagi atau pakai email dan kata sandi.");
+    }
   }
 
   return (
@@ -91,10 +111,26 @@ export function SignInForm() {
         {errors.password ? <p id="password-error" className="field__error">{errors.password}</p> : null}
       </div>
 
-      <button type="submit" className="btn btn--block" disabled={pending || !hydrated}>
+      <button type="submit" className="btn btn--block" disabled={pending || googlePending || !hydrated}>
         <LogIn aria-hidden="true" size={20} strokeWidth={2.4} />
         {pending ? "Sedang masuk…" : "Masuk"}
       </button>
+
+      {googleEnabled ? (
+        <>
+          <p className="auth-or" role="separator">
+            atau
+          </p>
+          <button
+            type="button"
+            className="btn btn--secondary btn--block"
+            onClick={onGoogle}
+            disabled={pending || googlePending || !hydrated}
+          >
+            {googlePending ? "Membuka Google…" : "Masuk dengan Google"}
+          </button>
+        </>
+      ) : null}
 
       <p className="card__foot">
         Belum punya akun? <Link href="/daftar">Daftar di sini</Link>

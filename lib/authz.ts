@@ -32,10 +32,18 @@ export async function requireRole(roles: AppRole[], next?: string): Promise<Sess
   return requireVerified(user);
 }
 
-/** BK/Satgas yang belum diverifikasi tidak bisa memakai fitur apa pun (AUTH-2). */
+/**
+ * Akun harus siap dipakai: BK/Satgas sudah diverifikasi admin (AUTH-2),
+ * dan siswa sudah punya sekolah (akun Google dilengkapi dulu).
+ */
 export function requireVerified(user: SessionUser): SessionUser {
-  if (!user.verified && user.role !== "STUDENT") redirect("/menunggu-verifikasi");
+  if (!isReady(user)) redirect(homeFor(user));
   return user;
+}
+
+function isReady(user: SessionUser) {
+  if (user.role === "STUDENT") return Boolean(user.schoolId);
+  return Boolean(user.verified);
 }
 
 /**
@@ -45,7 +53,7 @@ export function requireVerified(user: SessionUser): SessionUser {
 export async function assertRole(roles: AppRole[]): Promise<SessionUser> {
   const session = await getSession();
   const user = session?.user;
-  if (!user || !roles.includes(user.role as AppRole) || (!user.verified && user.role !== "STUDENT")) {
+  if (!user || !roles.includes(user.role as AppRole) || !isReady(user)) {
     throw new Error("Tidak diizinkan.");
   }
   return user;

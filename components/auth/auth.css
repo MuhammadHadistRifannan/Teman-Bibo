@@ -158,30 +158,17 @@ select.input { appearance: none; padding-right: 2.5rem; cursor: pointer;
 .step[hidden] { display: none; }
 @keyframes tb-step-in { from { opacity: 0; transform: translateY(6px); } }
 
+.auth-or {
+  display: flex; align-items: center; gap: 0.75rem; margin: 0.1rem 0; color: var(--tb-ink-soft);
+  font-size: 0.84rem; font-weight: 700; text-align: center;
+}
+.auth-or::before, .auth-or::after { content: ""; flex: 1; height: 1px; background: #e3daec; }
+
 .step-actions { display: flex; gap: 0.75rem; }
 .step-actions .btn { flex: 1; }
 .step-actions__next { flex: 1.6 !important; }
 @media (max-width: 420px) {
   .step-actions { flex-direction: column-reverse; }
-}
-
-/* ----------------------------------------------------------------- demo */
-.demo {
-  margin-top: 1.5rem; padding-top: 1.25rem;
-  border-top: 2px dashed #e3daec;
-}
-.demo h2 { font-size: 1rem; margin: 0 0 0.25rem; display: flex; align-items: center; gap: 0.4rem; }
-.demo p { margin: 0 0 0.85rem; color: var(--tb-ink-soft); font-size: 0.9rem; line-height: 1.5; }
-.demo__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
-.demo__grid form { display: contents; }
-.demo__grid .btn { width: 100%; }
-
-.bullets { margin: 0; padding-left: 1.2rem; line-height: 1.7; list-style: disc; display: grid; gap: 0.25rem; }
-
-@media (max-width: 560px) {
-  .shell__brand span { font-size: 1rem; white-space: nowrap; }
-  .shell__help span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .shell__help { min-width: 44px; justify-content: center; }
 }
 
 /* ---------------------------------------------------------- app pages */

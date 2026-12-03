@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Sparkles } from "lucide-react";
 
 import { Bibo } from "@/components/brand/bibo";
 import { SignInForm } from "@/components/auth/sign-in-form";
-import { DemoNotice } from "@/components/auth/demo-notice";
-import { demoSignIn } from "../actions";
-import { DEMO_ACCOUNTS, isDemoMode } from "@/lib/demo";
+import { isGoogleEnabled } from "@/lib/auth";
 
 export const metadata: Metadata = { title: "Masuk" };
 
 export default function MasukPage() {
-  const demo = isDemoMode();
-
+  const google = isGoogleEnabled();
   return (
     <div className="auth">
       <div className="auth__aside">
@@ -25,32 +21,15 @@ export default function MasukPage() {
 
       <section className="card" aria-labelledby="masuk-judul">
         <h2 id="masuk-judul">Masuk</h2>
-        <p className="card__sub">Pakai email dan kata sandi yang kamu daftarkan.</p>
+        <p className="card__sub">
+          {google
+            ? "Pakai email dan kata sandi yang kamu daftarkan, atau masuk dengan Google."
+            : "Pakai email dan kata sandi yang kamu daftarkan."}
+        </p>
 
-        <Suspense fallback={<div className="skeleton" style={{ minHeight: 260 }} />}>
-          <SignInForm />
+        <Suspense fallback={<div className="skeleton" style={{ minHeight: 320 }} />}>
+          <SignInForm googleEnabled={google} />
         </Suspense>
-
-        {demo ? (
-          <div className="demo">
-            <h2>
-              <Sparkles aria-hidden="true" size={18} /> Mode Demo untuk juri
-            </h2>
-            <p>Masuk langsung ke akun dummy tanpa mendaftar. Semua data di dalamnya bukan data asli.</p>
-            <Suspense fallback={null}>
-              <DemoNotice />
-            </Suspense>
-            <div className="demo__grid">
-              {DEMO_ACCOUNTS.map((a) => (
-                <form key={a.role} action={demoSignIn.bind(null, a.role)}>
-                  <button type="submit" className="btn btn--secondary btn--sm">
-                    {a.label}
-                  </button>
-                </form>
-              ))}
-            </div>
-          </div>
-        ) : null}
       </section>
     </div>
   );

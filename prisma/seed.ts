@@ -27,7 +27,7 @@ const SCHOOL_ID = "demo-school-smp-harapan";
 type SeedUser = { email: string; name: string; role: Role; verified: boolean };
 
 const USERS: SeedUser[] = [
-  // Akun Mode Demo: semuanya aktif.
+  // Akun dummy yang sudah aktif, satu per peran.
   ...DEMO_ACCOUNTS.map((a) => ({ email: a.email, name: a.name, role: a.role as Role, verified: true })),
   // Akun yang belum diverifikasi, untuk menguji AUTH-2 dan halaman admin.
   { email: "bk-baru@demo.temanbibo.test", name: "Pak Yusuf (demo, belum diverifikasi)", role: "BK", verified: false },

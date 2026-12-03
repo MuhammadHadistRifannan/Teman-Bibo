@@ -9,6 +9,14 @@ import { PASSWORD_MAX, PASSWORD_MIN, signUpServerFields } from "@/lib/validation
 const ROLES = ["STUDENT", "BK", "SATGAS", "ADMIN"] as const;
 export type AppRole = (typeof ROLES)[number];
 
+const googleClientId = process.env.GOOGLE_CLIENT_ID;
+const googleClientSecret = process.env.GOOGLE_CLIENT_SECRET;
+
+/** Google login hanya muncul kalau kredensial OAuth server sudah diisi. */
+export function isGoogleEnabled() {
+  return Boolean(googleClientId && googleClientSecret);
+}
+
 /**
  * Konfigurasi Better Auth untuk Teman Bibo.
  *
@@ -38,11 +46,29 @@ export const auth = betterAuth({
     autoSignIn: true,
   },
 
+  // Google OAuth: kalau email belum terdaftar, Better Auth membuat user + account + session.
+  // Google tidak mengirim peran/sekolah; default STUDENT + schoolId null. BK/Satgas tidak auto-aktif.
+  socialProviders:
+    googleClientId && googleClientSecret
+      ? {
+          google: {
+            clientId: googleClientId,
+            clientSecret: googleClientSecret,
+            mapProfileToUser: (profile) => ({
+              name: (profile.name?.trim() || profile.email.split("@")[0] || "Siswa").slice(0, 80),
+              role: "STUDENT",
+              schoolId: null,
+            }),
+          },
+        }
+      : undefined,
+
   user: {
     additionalFields: {
       role: { type: [...ROLES], required: true, defaultValue: "STUDENT", input: true },
       verified: { type: "boolean", required: false, defaultValue: false, input: false },
-      schoolId: { type: "string", required: true, input: true },
+      // Siswa Google boleh belum punya sekolah; email signup tetap wajib pilih sekolah.
+      schoolId: { type: "string", required: false, input: true },
     },
   },
 
@@ -63,24 +89,32 @@ export const auth = betterAuth({
   databaseHooks: {
     user: {
       create: {
-        before: async (user) => {
+        before: async (user, ctx) => {
           const parsed = signUpServerFields.safeParse(user);
           if (!parsed.success) {
             throw new APIError("BAD_REQUEST", { message: "Data pendaftaran tidak valid." });
           }
-          const school = await prisma.school.findUnique({
-            where: { id: parsed.data.schoolId },
-            select: { id: true },
-          });
-          if (!school) {
-            throw new APIError("BAD_REQUEST", { message: "Sekolah tidak ditemukan." });
+          const schoolId = parsed.data.schoolId ?? null;
+          // Hanya akun Google yang boleh lahir tanpa sekolah (dilengkapi di /lengkapi-sekolah).
+          // Daftar lewat email, termasuk yang dipanggil langsung ke API, wajib memilih sekolah.
+          if (!schoolId && (ctx?.path === "/sign-up/email" || parsed.data.role !== "STUDENT")) {
+            throw new APIError("BAD_REQUEST", { message: "Sekolah wajib dipilih." });
+          }
+          if (schoolId) {
+            const school = await prisma.school.findUnique({
+              where: { id: schoolId },
+              select: { id: true },
+            });
+            if (!school) {
+              throw new APIError("BAD_REQUEST", { message: "Sekolah tidak ditemukan." });
+            }
           }
           return {
             data: {
               ...user,
               role: parsed.data.role,
               verified: parsed.data.role === "STUDENT",
-              schoolId: school.id,
+              schoolId,
             },
           };
         },

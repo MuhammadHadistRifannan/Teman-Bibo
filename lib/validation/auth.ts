@@ -63,9 +63,11 @@ export const signInSchema = z.object({
 
 /** Validasi di server (hook Better Auth): kolom tambahan yang masuk saat daftar. */
 export const signUpServerFields = z.object({
-  name,
-  role: z.enum(SIGNUP_ROLES),
-  schoolId: z.string().min(1),
+  // Server hook: nama tetap tidak kosong; form publik tetap meminta minimal 2 karakter.
+  name: z.string().trim().min(1).max(80),
+  // Google tidak mengirim peran/sekolah: default siswa + sekolah kosong. Tidak boleh ADMIN.
+  role: z.enum(SIGNUP_ROLES).default("STUDENT"),
+  schoolId: z.string().min(1).nullable().optional(),
 });
 
 /** Ubah hasil Zod jadi { field: pesan pertama }. */
