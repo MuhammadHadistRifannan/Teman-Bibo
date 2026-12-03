@@ -54,6 +54,9 @@ export const auth = betterAuth({
           google: {
             clientId: googleClientId,
             clientSecret: googleClientSecret,
+            // Selalu tampilkan pilihan akun: komputer sekolah sering dipakai bergantian,
+            // jadi jangan otomatis masuk dengan akun Google yang kebetulan sedang login.
+            prompt: "select_account",
             mapProfileToUser: (profile) => ({
               name: (profile.name?.trim() || profile.email.split("@")[0] || "Siswa").slice(0, 80),
               role: "STUDENT",
